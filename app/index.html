@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Keep the app out of search results; the public pages are at the site root (DEC-170). -->
+    <meta name="robots" content="noindex, nofollow" />
     <!-- Content-Security-Policy (S-03 / PG-05). GitHub Pages cannot set response
          headers, so this meta tag is the enforcement point. Allowlisted origins,
          each verified in use: accounts.google.com (Google Identity script +
@@ -56,7 +58,7 @@
          inline versions: the manifest swap runs synchronously in head. -->
     <script src="/app/companion-manifest-init.js"></script>
     <script src="/app/register-sw.js"></script>
-    <script type="module" crossorigin src="/app/assets/main-B--AQz0C.js"></script>
+    <script type="module" crossorigin src="/app/assets/main-CZF88ZZF.js"></script>
     <link rel="stylesheet" crossorigin href="/app/assets/main-yp3kja2k.css">
   </head>
   <body style="margin:0;">
