@@ -5,7 +5,7 @@
   <!-- Keep the app out of search results; the public pages are at the site root (DEC-170). -->
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Insina Health — Demo</title>
+  <title>Insina Health Demo</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -16,15 +16,16 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
+      padding: 24px 16px;
     }
     .card {
       text-align: center;
-      padding: 48px 40px;
+      padding: 40px 32px;
       background: #FFFFFF;
       border: 1px solid #D9E6F2;
       border-radius: 20px;
       max-width: 380px;
-      width: 90%;
+      width: 100%;
     }
     .logo { font-size: 28px; font-weight: 700; color: #1F6FB2; letter-spacing: -1px; margin-bottom: 8px; }
     .sub  { font-size: 12px; color: #155A92; font-family: 'DM Mono', monospace; margin-bottom: 32px; }
@@ -38,6 +39,24 @@
     .msg  { font-size: 13px; color: #33475A; margin-bottom: 12px; }
     .pin  { font-size: 11px; color: #4E6275; font-family: 'DM Mono', monospace; }
     .pin strong { color: #155A92; }
+
+    /* DEC-171: the chooser */
+    .chooser { display: none; max-width: 560px; width: 100%; }
+    .chooser.shown { display: block; }
+    .chooser h1 { font-size: 26px; font-weight: 700; color: #1B2B3A; letter-spacing: -0.5px; margin: 6px 0 6px; }
+    .chooser .lead { font-size: 15px; color: #33475A; line-height: 1.5; margin-bottom: 20px; }
+    .opt { display: block; background: #FFFFFF; border: 1.5px solid #D9E6F2; border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+    a.opt:hover, a.opt:focus-visible { border-color: #1F6FB2; box-shadow: 0 4px 16px rgba(31,111,178,.12); outline: none; }
+    .opt .t { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #1B2B3A; }
+    .opt .d { display: block; font-size: 14px; color: #33475A; line-height: 1.5; margin-top: 6px; }
+    .opt .go { margin-left: auto; font-size: 14px; font-weight: 600; color: #1F6FB2; white-space: nowrap; }
+    .opt .tag { font-size: 11px; font-family: 'DM Mono', monospace; color: #155A92; background: #DCEBFA; border-radius: 20px; padding: 2px 8px; }
+    .opt.soon { opacity: .6; cursor: default; }
+    .opt.is-current { border-color: #1F6FB2; }
+    .note { font-size: 13px; color: #4E6275; line-height: 1.55; margin-top: 16px; }
+    .note strong { color: #155A92; }
+    .note a { color: #155A92; }
+    .status { font-size: 14px; color: #257A4E; margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -45,8 +64,28 @@
   <div class="logo">Insina Health</div>
   <div class="sub">Demo Environment</div>
   <div class="spinner"></div>
-  <div class="msg">Loading demo patient data…</div>
+  <div class="msg">Loading the demo…</div>
   <div class="pin">Demo PIN: <strong>1234</strong></div>
+</div>
+
+<div class="chooser" aria-live="polite">
+  <div class="logo">Insina Health</div>
+  <h1>Choose a demo</h1>
+  <p class="lead">Every record here is fictional. What you enter stays in this browser, on the demo site.</p>
+  <p class="status"></p>
+  <a class="opt" data-demo="post" href="?demo=post">
+    <span class="t">After transplant <span class="go">Open</span></span>
+    <span class="d">Alex Rivera, two years after a liver transplant: medicines, lab trends, visits, reports and the phone companion.</span>
+  </a>
+  <div class="opt soon" data-demo="pre" aria-disabled="true">
+    <span class="t">Before transplant <span class="tag">Coming soon</span></span>
+    <span class="d">A patient with MASH cirrhosis on the transplant waiting list.</span>
+  </div>
+  <a class="opt" data-demo="start" href="?demo=start">
+    <span class="t">Getting started <span class="go">Open</span></span>
+    <span class="d">Set up a new record the way a new user would. Use made-up details.</span>
+  </a>
+  <p class="note">AI features are off in the demo. Demo PIN for the patient demos: <strong>1234</strong>. <a href="?startover=1">Start over</a> clears the demo you have loaded.</p>
 </div>
 
 <script>
@@ -54,8 +93,9 @@
 const DEMO_PIN_HASH = "fc72e05e2a2c820e5cd0aa1c610ebb093bd5e1f86dc3b485d30d17dc45efccbf";
 
 // ── Demo dataset version ─────────────────────────────────────────────────────
-// Bump this string whenever DEMO below changes. A returning visitor whose
-// stored version differs gets a FULL demo reset instead of a plain overwrite.
+// Each patient demo's record file carries its own version. A returning visitor
+// whose stored version differs gets a FULL demo reset instead of a plain
+// overwrite.
 //
 // Why a reset is needed at all, given the seeder already rewrites every DEMO
 // key on each visit: using the demo creates keys that are NOT in DEMO, and a
@@ -71,96 +111,179 @@ const DEMO_PIN_HASH = "fc72e05e2a2c820e5cd0aa1c610ebb093bd5e1f86dc3b485d30d17dc4
 // Deliberately NOT tied to package.json's version: that would force a reset on
 // every unrelated release, including mid-demo. This changes only when the
 // dataset does.
-// The dataset and its version live in demo-record.json (one copy, shared with
-// the app's pilot-invite path, DEC-081). Loaded below before any write.
+// Alex's dataset lives in demo-record.json (one copy, shared with the app's
+// pilot-invite path, DEC-081). Loaded below before any write.
 const DEMO_RECORD_URL = "./demo-record.json";
 const DEMO_VERSION_KEY = "mi_demo_dataset_version";
 
-// ── Demo dataset ─────────────────────────────────────────────────────────────
+// ── DEC-171: three demos behind a chooser ────────────────────────────────────
+// The page opens a chooser. ?demo=post|start loads one (pre arrives with its
+// record in phase 2); ?startover=1 clears the loaded demo; ?next=companion is
+// carried through so a phone visitor lands back on the phone.
+// insina_demo_persona names the loaded demo. It is an insina_ key on purpose:
+// the vault encrypts every mi_ key, so after a Getting started visitor sets a
+// password an mi_ marker would be unreadable here. A device seeded before the
+// chooser carries only mi_is_demo, which means Alex.
+const DEMO_HOST = "demo.insinahealth.com";
+const PERSONA_KEY = "insina_demo_persona";
+const PERSONAS = { post: { record: DEMO_RECORD_URL }, start: { record: null } };
+const CLEAR_CONFIRM = "This clears the record you made in the Getting started demo. " +
+  "It was only in this browser, on the demo site. Continue?";
+
+const params = new URLSearchParams(location.search);
+const goCompanion = params.get("next") === "companion";
+
+function $(sel) { return document.querySelector(sel); }
+
+// Enumerate first, then delete — removing while iterating by index skips
+// entries. Scoped to the app's own prefixes; nothing else on the origin is
+// touched, and clear() is never used.
+function clearDemoKeys() {
+  const doomed = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && (k.startsWith("mi_") || k.startsWith("insina_"))) doomed.push(k);
+  }
+  doomed.forEach(k => localStorage.removeItem(k));
+}
+
+function refuse() {
+  $(".spinner").style.display = "none";
+  $(".msg").innerHTML =
+    "You already have a record on this device.<br/>The demo won't load, so your data is untouched.";
+  $(".pin").innerHTML = '<a href="../" style="color:#155A92">Open my record →</a>';
+}
+
+function showChooser(current, status) {
+  const card = $(".card"); if (card) card.style.display = "none";
+  const chooser = $(".chooser"); if (chooser && chooser.classList) chooser.classList.add("shown");
+  const st = $(".status"); if (st) st.textContent = status || "";
+  const opts = document.querySelectorAll ? document.querySelectorAll("a.opt[data-demo]") : [];
+  opts.forEach(a => {
+    const d = a.getAttribute("data-demo");
+    a.setAttribute("href", "?demo=" + d + (goCompanion ? "&next=companion" : ""));
+    if (d === current) {
+      a.classList.add("is-current");
+      const g = a.querySelector(".go"); if (g) g.textContent = "Continue";
+    }
+  });
+}
+
+function go() {
+  // Where to hand off to. The companion lives on the same origin and shares
+  // this storage, but it is NOT reachable without seeding first — nothing
+  // links to it, so a visitor arriving at /companion/ directly would have an
+  // empty record and be asked to create a password. The demo build injects a
+  // guard there that bounces here with ?next=companion; honour it so they
+  // land back on the phone UI rather than the web app.
+  // Relative redirect: from /app/demo/ (production) → /app/; from /demo/ (dev) → /.
+  setTimeout(() => {
+    if (goCompanion) { window.location.href = "/companion/"; return; }
+    window.location.href = "/app/";
+  }, 1800);
+}
 
 // ── Write to localStorage and redirect ───────────────────────────────────────
 window.__demoSeeding = (async function() {
   try {
     // ── Data-loss guard (hardened) ───────────────────────────────────────────
     // The demo NEVER clears storage and NEVER overwrites a real record. It runs
-    // only on an empty device or one that already holds this same demo dataset.
-    // Any sign of a real record — an encrypted vault, a non-demo PIN, or real
-    // health data — and the demo refuses outright. This is the fix for the
-    // incident where a cached older demo wiped a live record.
+    // only on an empty device or one that already holds a demo. Any sign of a
+    // real record — an encrypted vault, a non-demo PIN, or real health data —
+    // and the demo refuses outright. This is the fix for the incident where a
+    // cached older demo wiped a live record.
     // "mi_is_demo" is the unambiguous demo marker — safer than the PIN hash,
     // which a real user could legitimately share (e.g. a real PIN of 1234).
+    // DEC-171, the one exception: on the demo host itself, the only vault there
+    // can be is one a visitor made in Getting started. That one may be cleared,
+    // and only after the visitor says yes. Anywhere else, a vault is refused.
+    const hasVault = localStorage.getItem("mi_vault") !== null;
     const isDemoDevice = localStorage.getItem("mi_is_demo") === "1";
     const HEALTH_KEYS = ["mi_meds_full", "mi_labs", "mi_conditions", "mi_profile_personal", "mi_documents", "mi_records"];
     const hasHealthData = HEALTH_KEYS.some(k => localStorage.getItem(k) !== null);
-    if (localStorage.getItem("mi_vault") !== null || (hasHealthData && !isDemoDevice)) {
-      document.querySelector(".spinner").style.display = "none";
-      document.querySelector(".msg").innerHTML =
-        "You already have a record on this device.<br/>The demo won't load, so your data is untouched.";
-      document.querySelector(".pin").innerHTML = '<a href="../" style="color:#155A92">Open my record →</a>';
+    const current = localStorage.getItem(PERSONA_KEY) || (isDemoDevice ? "post" : null);
+    const onDemoHost = location.hostname === DEMO_HOST;
+    const choice = params.get("demo");
+
+    // A visitor's own Getting started record: clear only on the demo host, after a yes.
+    const mayClearVault = () => onDemoHost && current === "start" && window.confirm(CLEAR_CONFIRM);
+
+    if (params.has("startover")) {
+      if (hasVault) {
+        if (!onDemoHost || current !== "start") { refuse(); return; }
+        if (!window.confirm(CLEAR_CONFIRM)) { showChooser(current); return; }
+      } else if (hasHealthData && !isDemoDevice) { refuse(); return; }
+      clearDemoKeys();
+      showChooser(null, "The demo was cleared. Choose one to start.");
       return;
     }
-    // Reached only on an empty device or one already proven to be a demo:
-    // the guard above returned for anything carrying a real record.
+
+    if (!choice || !PERSONAS[choice]) { showChooser(current); return; }
+
+    if (hasVault) {
+      // Their own Getting started record: keep it and go straight back in.
+      if (choice === "start" && current === "start") { go(); return; }
+      if (!onDemoHost || current !== "start") { refuse(); return; }
+      if (!mayClearVault()) { showChooser(current); return; }
+      clearDemoKeys();
+    } else if (hasHealthData && !isDemoDevice) {
+      refuse();
+      return;
+    }
+    // Reached only on an empty device, a demo device, or (demo host only) one
+    // whose Getting started record the visitor just agreed to clear.
+
+    if (choice === "start") {
+      // Getting started: an empty record every time, then the real first-run screens.
+      clearDemoKeys();
+      localStorage.setItem(PERSONA_KEY, "start");
+      $(".msg").textContent = "Opening a new, empty record…";
+      $(".pin").style.display = "none";
+      go();
+      return;
+    }
 
     // ── Version-aware reset ──────────────────────────────────────────────────
-    // Stale dataset (or ?reset=1) → clear the demo's own keys so leftovers from
-    // previous visits can't shadow the fresh data. Anything already on this
-    // device is demo data by the guard above, so there is nothing to preserve.
-    const forcedReset = new URLSearchParams(location.search).has("reset");
-    const loaded = await (await fetch(DEMO_RECORD_URL, { cache: "no-store" })).json();
+    // Stale dataset, a switch from another demo, or ?reset=1 → clear the
+    // demo's own keys so leftovers from previous visits can't shadow the fresh
+    // data. Anything still on this device is demo data by the guard above, so
+    // there is nothing to preserve.
+    const forcedReset = params.has("reset");
+    const loaded = await (await fetch(PERSONAS[choice].record, { cache: "no-store" })).json();
     const DEMO = loaded.record;
     const DEMO_DATASET_VERSION = loaded.version;
     const staleDataset = localStorage.getItem(DEMO_VERSION_KEY) !== DEMO_DATASET_VERSION;
+    const switching = current !== null && current !== choice;
 
-    if (staleDataset || forcedReset) {
-      // Defence in depth. The guard already returned on a vault, so this can
-      // only fire if that logic is ever changed — in which case we refuse
-      // rather than delete. This file has wiped a live record once (2026-07-19);
-      // it does not get a second chance.
+    if (staleDataset || forcedReset || switching) {
+      // Defence in depth. A vault is gone by now unless the guard above was
+      // changed, in which case we refuse rather than delete. This file has
+      // wiped a live record once (2026-07-19); it does not get a second chance.
       if (localStorage.getItem("mi_vault") !== null) {
         throw new Error("refusing to reset: a vault is present");
       }
-      // Enumerate first, then delete — removing while iterating by index skips
-      // entries. Scoped to the app's own prefixes; nothing else on the origin
-      // is touched, and clear() is still never used.
-      const doomed = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && (k.startsWith("mi_") || k.startsWith("insina_"))) doomed.push(k);
-      }
-      doomed.forEach(k => localStorage.removeItem(k));
-      document.querySelector(".msg").textContent = "Refreshing demo data…";
+      clearDemoKeys();
+      $(".msg").textContent = "Refreshing demo data…";
     }
 
     localStorage.setItem("mi_is_demo", "1");
     localStorage.setItem("mi_auth_hash", DEMO_PIN_HASH);
+    localStorage.setItem(PERSONA_KEY, choice);
     // Same dataset version, no forced reset: keep what is already on the
     // device and add only the keys that are missing, so a visitor's edits
     // (Greg, 2026-09-15: "the Health Profile information is not saving")
-    // survive coming back through this page. A stale version or ?reset=1
-    // took the reset branch above and lands here with an empty slate.
-    const fresh = staleDataset || forcedReset;
+    // survive coming back through this page. A stale version, a switch or
+    // ?reset=1 took the reset branch above and lands here with an empty slate.
+    const fresh = staleDataset || forcedReset || switching;
     Object.entries(DEMO).forEach(([k, v]) => {
       if (fresh || localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(v));
     });
     // Written LAST: if anything above throws, the version stays stale and the
     // next visit retries the reset rather than assuming it succeeded.
     localStorage.setItem(DEMO_VERSION_KEY, DEMO_DATASET_VERSION);
-    // Where to hand off to. The companion lives on the same origin and shares
-    // this storage, but it is NOT reachable without seeding first — nothing
-    // links to it, so a visitor arriving at /companion/ directly would have an
-    // empty record and be asked to create a password. The demo build injects a
-    // guard there that bounces here with ?next=companion; honour it so they
-    // land back on the phone UI rather than the web app.
-    const goCompanion = new URLSearchParams(location.search).get("next") === "companion";
-
-    // Relative redirect: from /app/demo/ (production) → /app/; from /demo/ (dev) → /.
-    setTimeout(() => {
-      if (goCompanion) { window.location.href = "/companion/"; return; }
-      window.location.href = "/app/";
-    }, 1800);
+    go();
   } catch(e) {
-    document.querySelector(".msg").textContent = "Error loading demo: " + e.message;
+    $(".msg").textContent = "Error loading demo: " + e.message;
   }
 })();
 </script>
