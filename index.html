@@ -77,10 +77,10 @@
     <span class="t">After transplant <span class="go">Open</span></span>
     <span class="d">Alex Rivera, two years after a liver transplant: medicines, lab trends, visits, reports and the phone companion.</span>
   </a>
-  <div class="opt soon" data-demo="pre" aria-disabled="true">
-    <span class="t">Before transplant <span class="tag">Coming soon</span></span>
-    <span class="d">A patient with MASH cirrhosis on the transplant waiting list.</span>
-  </div>
+  <a class="opt" data-demo="pre" href="?demo=pre">
+    <span class="t">Before transplant <span class="go">Open</span></span>
+    <span class="d">Dana Morales, on the liver transplant waiting list with MASH cirrhosis: fluid build-up, medicines, rising MELD and a full care team.</span>
+  </a>
   <a class="opt" data-demo="start" href="?demo=start">
     <span class="t">Getting started <span class="go">Open</span></span>
     <span class="d">Set up a new record the way a new user would. Use made-up details.</span>
@@ -117,16 +117,16 @@ const DEMO_RECORD_URL = "./demo-record.json";
 const DEMO_VERSION_KEY = "mi_demo_dataset_version";
 
 // ── DEC-171: three demos behind a chooser ────────────────────────────────────
-// The page opens a chooser. ?demo=post|start loads one (pre arrives with its
-// record in phase 2); ?startover=1 clears the loaded demo; ?next=companion is
-// carried through so a phone visitor lands back on the phone.
+// The page opens a chooser. ?demo=post|pre|start loads one; ?startover=1
+// clears the loaded demo; ?next=companion is carried through so a phone
+// visitor lands back on the phone.
 // insina_demo_persona names the loaded demo. It is an insina_ key on purpose:
 // the vault encrypts every mi_ key, so after a Getting started visitor sets a
 // password an mi_ marker would be unreadable here. A device seeded before the
 // chooser carries only mi_is_demo, which means Alex.
 const DEMO_HOST = "demo.insinahealth.com";
 const PERSONA_KEY = "insina_demo_persona";
-const PERSONAS = { post: { record: DEMO_RECORD_URL }, start: { record: null } };
+const PERSONAS = { post: { record: DEMO_RECORD_URL }, pre: { record: "./demo-record-pretransplant.json" }, start: { record: null } };
 const CLEAR_CONFIRM = "This clears the record you made in the Getting started demo. " +
   "It was only in this browser, on the demo site. Continue?";
 

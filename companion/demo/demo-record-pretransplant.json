@@ -1,0 +1,3502 @@
+{
+ "version": "2026-11-30.pre1",
+ "record": {
+  "mi_profile_personal": {
+   "name": "Dana Morales",
+   "dob": "1964-03-22",
+   "gender": "Female",
+   "blood": "O+",
+   "height": "5'4\"",
+   "weight": "198",
+   "email": "dana.morales@example.com",
+   "phone": "(555) 318-6624",
+   "emergency": "Robert Morales, (555) 318-6690 (Spouse)"
+  },
+  "mi_profile_insurance": {
+   "primary": "Lakeshore Health PPO",
+   "memberId": "LHP-5520831",
+   "group": "GRP-0091377",
+   "phone": "1-800-555-0142",
+   "secondary": ""
+  },
+  "mi_allergies": [
+   {
+    "id": 1800000001,
+    "name": "Sulfa drugs",
+    "reaction": "Rash",
+    "severity": "Moderate"
+   },
+   {
+    "id": 1800000002,
+    "name": "Codeine",
+    "reaction": "Nausea and vomiting",
+    "severity": "Mild"
+   }
+  ],
+  "mi_conditions": [
+   {
+    "id": 1800000010,
+    "name": "MASH Cirrhosis (Metabolic Dysfunction-Associated Steatohepatitis)",
+    "status": "active",
+    "severity": "Major, decompensated",
+    "since": "2023-02-14",
+    "notes": "Found on elastography and biopsy in 2023. Decompensated since May 2025 (ascites). Listed for liver transplant April 21, 2026."
+   },
+   {
+    "id": 1800000011,
+    "name": "Ascites",
+    "status": "active",
+    "severity": "Moderate, needs paracentesis",
+    "since": "2025-05-06",
+    "notes": "On spironolactone and furosemide with a 2,000 mg sodium diet. Large-volume paracentesis about every three weeks since 2026."
+   },
+   {
+    "id": 1800000012,
+    "name": "Hepatic Encephalopathy",
+    "status": "active",
+    "severity": "Controlled",
+    "since": "2025-09-02",
+    "notes": "One hospital stay (Sept 2025, grade 2). No episode since on lactulose and rifaximin. Aim: 2 to 3 soft bowel movements a day."
+   },
+   {
+    "id": 1800000013,
+    "name": "Esophageal Varices",
+    "status": "active",
+    "severity": "Small, banded",
+    "since": "2025-06-17",
+    "notes": "Banded June 2025; carvedilol since. Surveillance endoscopy every 6 to 12 months."
+   },
+   {
+    "id": 1800000014,
+    "name": "Type 2 Diabetes",
+    "status": "active",
+    "severity": "Managed with insulin",
+    "since": "2012-08-01",
+    "notes": "Metformin stopped May 2025 when the cirrhosis decompensated."
+   },
+   {
+    "id": 1800000015,
+    "name": "Obesity",
+    "status": "active",
+    "severity": "BMI about 33 (weight includes fluid)",
+    "since": "2010-01-01",
+    "notes": "Weight swings with ascites; the dietitian tracks muscle as well as weight."
+   },
+   {
+    "id": 1800000016,
+    "name": "Hypertension",
+    "status": "resolved",
+    "severity": "Off medicine",
+    "since": "2014-05-01",
+    "notes": "Lisinopril stopped in 2025: blood pressure runs low with ascites and diuretics."
+   }
+  ],
+  "mi_surgeries": [
+   {
+    "id": 1800000020,
+    "procedure": "Upper Endoscopy (EGD) with Variceal Band Ligation",
+    "date": "2025-06-17",
+    "surgeon": "Dr. Samuel Ortiz, MD",
+    "facility": "University Medical Center",
+    "notes": "Small esophageal varices with red signs; 3 bands placed.",
+    "outcome": "Banded without complication. Carvedilol started."
+   },
+   {
+    "id": 1800000021,
+    "procedure": "Surveillance Upper Endoscopy (EGD)",
+    "date": "2026-06-23",
+    "surgeon": "Dr. Samuel Ortiz, MD",
+    "facility": "University Medical Center",
+    "notes": "One year after banding.",
+    "outcome": "Small varices, no red signs. No banding needed."
+   },
+   {
+    "id": 1800000022,
+    "procedure": "Large-Volume Paracentesis",
+    "date": "2026-11-17",
+    "surgeon": "Dr. Henry Cole, MD",
+    "facility": "University Medical Center",
+    "notes": "6.2 liters removed; albumin given.",
+    "outcome": "No complication. Fluid tests showed no infection."
+   }
+  ],
+  "mi_care_team": [
+   {
+    "id": 1800000030,
+    "name": "Jordan Ellis, RN",
+    "role": "Transplant Coordinator",
+    "specialty": "Liver Transplant",
+    "facility": "University Medical Center, Liver Transplant Program",
+    "phone": "(555) 294-8840",
+    "email": "j.ellis@umc.example.com",
+    "notes": "First call for anything about the transplant or the waiting list. 24-hour transplant line: (555) 294-8899. Must be able to reach Dana at all times while she is listed."
+   },
+   {
+    "id": 1800000031,
+    "name": "Dr. Priya Raman, MD",
+    "role": "Hepatologist",
+    "specialty": "Transplant Hepatology",
+    "facility": "University Medical Center, Liver Transplant Program",
+    "phone": "(555) 294-8800",
+    "email": "p.raman@umc.example.com",
+    "notes": "Manages cirrhosis, diuretics, encephalopathy prevention and the transplant work-up."
+   },
+   {
+    "id": 1800000032,
+    "name": "Dr. Rebecca Walsh, MD",
+    "role": "Transplant Surgeon",
+    "specialty": "Abdominal Transplant Surgery",
+    "facility": "University Medical Center, Transplant Center",
+    "phone": "(555) 294-8810",
+    "email": "r.walsh@umc.example.com",
+    "notes": "Surgical evaluation completed March 2026."
+   },
+   {
+    "id": 1800000033,
+    "name": "Dr. Michael Torres, MD",
+    "role": "Primary Care Physician (PCP)",
+    "specialty": "Internal Medicine / Primary Care",
+    "facility": "City Medical Group",
+    "phone": "(555) 381-7700",
+    "email": "m.torres@citymg.example.com",
+    "notes": "General health and vaccines. Defers liver and diabetes medicine changes to the specialists."
+   },
+   {
+    "id": 1800000034,
+    "name": "Dr. Kevin Liu, MD",
+    "role": "Endocrinologist",
+    "specialty": "Endocrinology / Diabetes",
+    "facility": "City Medical Group",
+    "phone": "(555) 381-7745",
+    "email": "k.liu@citymg.example.com",
+    "notes": "Insulin since metformin was stopped in May 2025."
+   },
+   {
+    "id": 1800000036,
+    "name": "Dr. Henry Cole, MD",
+    "role": "Interventional Radiologist",
+    "specialty": "Interventional Radiology",
+    "facility": "University Medical Center",
+    "phone": "(555) 294-8300",
+    "email": "h.cole@umc.example.com",
+    "notes": "Does the paracentesis every three weeks."
+   },
+   {
+    "id": 1800000035,
+    "name": "Anna Brooks, RD",
+    "role": "Transplant Dietitian",
+    "specialty": "Nutrition",
+    "facility": "University Medical Center, Liver Transplant Program",
+    "phone": "(555) 294-8862",
+    "email": "a.brooks@umc.example.com",
+    "notes": "2,000 mg sodium a day, enough protein (no protein restriction), a late-evening snack."
+   }
+  ],
+  "mi_meds_full": [
+   {
+    "id": 1800000040,
+    "name": "Spironolactone",
+    "brand": "Aldactone",
+    "dose": "100 mg",
+    "frequency": "Once daily",
+    "schedule": "8:00 AM",
+    "category": "Diuretic",
+    "status": "ok",
+    "refillDate": "2026-12-11",
+    "prescriber": "Dr. Priya Raman",
+    "pharmacy": "City Pharmacy",
+    "rxNumber": "RX-000040",
+    "color": "#4f8ef7",
+    "notes": "For ascites. Potassium checked with every lab draw.",
+    "flag": false,
+    "flagNote": ""
+   },
+   {
+    "id": 1800000041,
+    "name": "Furosemide",
+    "brand": "Lasix",
+    "dose": "40 mg",
+    "frequency": "Once daily",
+    "schedule": "8:00 AM",
+    "category": "Diuretic",
+    "status": "ok",
+    "refillDate": "2026-12-11",
+    "prescriber": "Dr. Priya Raman",
+    "pharmacy": "City Pharmacy",
+    "rxNumber": "RX-000041",
+    "color": "#4f8ef7",
+    "notes": "Taken with spironolactone. Weigh every morning; call if up more than 5 lb in a week.",
+    "flag": false,
+    "flagNote": ""
+   },
+   {
+    "id": 1800000042,
+    "name": "Lactulose",
+    "brand": "Enulose",
+    "dose": "20 g (30 mL)",
+    "frequency": "Three times daily",
+    "schedule": "8:00 AM / 1:00 PM / 8:00 PM",
+    "category": "Hepatic Encephalopathy",
+    "status": "ok",
+    "refillDate": "2026-12-05",
+    "prescriber": "Dr. Priya Raman",
+    "pharmacy": "City Pharmacy",
+    "rxNumber": "RX-000042",
+    "color": "#4f8ef7",
+    "notes": "Adjust to 2 to 3 soft bowel movements a day. Do not skip doses.",
+    "flag": false,
+    "flagNote": ""
+   },
+   {
+    "id": 1800000043,
+    "name": "Rifaximin",
+    "brand": "Xifaxan",
+    "dose": "550 mg",
+    "frequency": "Twice daily",
+    "schedule": "8:00 AM / 8:00 PM",
+    "category": "Hepatic Encephalopathy",
+    "status": "ok",
+    "refillDate": "2026-12-18",
+    "prescriber": "Dr. Priya Raman",
+    "pharmacy": "University Medical Center Specialty Pharmacy",
+    "rxNumber": "RX-000043",
+    "color": "#4f8ef7",
+    "notes": "Prevents encephalopathy coming back. Prior authorization renewed each June.",
+    "flag": false,
+    "flagNote": ""
+   },
+   {
+    "id": 1800000044,
+    "name": "Carvedilol",
+    "brand": "Coreg",
+    "dose": "6.25 mg",
+    "frequency": "Twice daily",
+    "schedule": "8:00 AM / 8:00 PM",
+    "category": "Beta Blocker",
+    "status": "ok",
+    "refillDate": "2026-12-20",
+    "prescriber": "Dr. Priya Raman",
+    "pharmacy": "City Pharmacy",
+    "rxNumber": "RX-000044",
+    "color": "#4f8ef7",
+    "notes": "For varices. Hold and call if blood pressure is under 90 systolic or feeling faint.",
+    "flag": false,
+    "flagNote": ""
+   },
+   {
+    "id": 1800000045,
+    "name": "Insulin Glargine",
+    "brand": "Lantus",
+    "dose": "18 units",
+    "frequency": "Once daily",
+    "schedule": "9:00 PM",
+    "category": "Diabetes",
+    "status": "ok",
+    "refillDate": "2026-12-28",
+    "prescriber": "Dr. Kevin Liu",
+    "pharmacy": "City Pharmacy",
+    "rxNumber": "RX-000045",
+    "color": "#4f8ef7",
+    "notes": "Since metformin was stopped. Check fasting glucose each morning.",
+    "flag": false,
+    "flagNote": ""
+   },
+   {
+    "id": 1800000046,
+    "name": "Insulin Lispro",
+    "brand": "Humalog",
+    "dose": "4 units",
+    "frequency": "With meals",
+    "schedule": "With breakfast, lunch and dinner",
+    "category": "Diabetes",
+    "status": "ok",
+    "refillDate": "2026-12-28",
+    "prescriber": "Dr. Kevin Liu",
+    "pharmacy": "City Pharmacy",
+    "rxNumber": "RX-000046",
+    "color": "#4f8ef7",
+    "notes": "Skip a dose if skipping the meal.",
+    "flag": false,
+    "flagNote": ""
+   },
+   {
+    "id": 1800000047,
+    "name": "Vitamin D3",
+    "brand": "",
+    "dose": "2,000 IU",
+    "frequency": "Once daily",
+    "schedule": "8:00 AM",
+    "category": "Supplement",
+    "status": "ok",
+    "refillDate": "2027-01-15",
+    "prescriber": "Dr. Priya Raman",
+    "pharmacy": "City Pharmacy",
+    "rxNumber": "RX-000047",
+    "color": "#4f8ef7",
+    "notes": "",
+    "flag": false,
+    "flagNote": ""
+   },
+   {
+    "id": 1800000048,
+    "name": "Zinc Sulfate",
+    "brand": "",
+    "dose": "220 mg",
+    "frequency": "Once daily",
+    "schedule": "1:00 PM",
+    "category": "Supplement",
+    "status": "ok",
+    "refillDate": "2027-01-15",
+    "prescriber": "Dr. Priya Raman",
+    "pharmacy": "City Pharmacy",
+    "rxNumber": "RX-000048",
+    "color": "#4f8ef7",
+    "notes": "Low zinc on the evaluation labs.",
+    "flag": false,
+    "flagNote": ""
+   }
+  ],
+  "mi_labs": [
+   {
+    "name": "Bilirubin, Total",
+    "value": "3.0",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.6",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "1.10",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "132",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "2.8",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "61",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.1",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "10.3",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "81",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "52",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-11-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "168",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "25",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "5.0",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-11-10",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "156",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-11-10",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AFP (Alpha-Fetoprotein)",
+    "value": "7.1",
+    "unit": "ng/mL",
+    "refRange": "0-8.3",
+    "flag": false,
+    "date": "2026-11-10",
+    "category": "Tumor Markers",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.9",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.6",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "1.08",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "132",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "2.8",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "62",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.1",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "10.4",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "79",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "50",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-10-20",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "166",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "24",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.9",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-10-20",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "151",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-10-20",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.8",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.6",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "1.05",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "133",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "2.8",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "64",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.2",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "10.5",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "78",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "51",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-09-29",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "165",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "23",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.8",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-09-29",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "158",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-09-29",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.7",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.6",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "1.02",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2026-09-08",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "133",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "2.9",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "66",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.3",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "10.6",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "75",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "48",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-09-08",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "162",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "22",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.9",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-09-08",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "152",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "HbA1c",
+    "value": "6.6",
+    "unit": "%",
+    "refRange": "4.0-5.6",
+    "flag": true,
+    "date": "2026-09-08",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.6",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.5",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "1.00",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2026-08-11",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "133",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "2.9",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "69",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.3",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "10.7",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "76",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "50",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-08-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "160",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "22",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.8",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-08-11",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "149",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-08-11",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.5",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.5",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.98",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2026-07-14",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "134",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "2.9",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "71",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.4",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "10.8",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "74",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "49",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-07-14",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "158",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "21",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.7",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-07-14",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "155",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-07-14",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.4",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.5",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.96",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2026-06-16",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "134",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.0",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "73",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.4",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "10.9",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "71",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "47",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-06-16",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "155",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "20",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2026-06-16",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.8",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-06-16",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "148",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "HbA1c",
+    "value": "6.8",
+    "unit": "%",
+    "refRange": "4.0-5.6",
+    "flag": true,
+    "date": "2026-06-16",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.3",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.5",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.94",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2026-05-19",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "134",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.0",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "75",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.5",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "11.0",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "72",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "48",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-05-19",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "152",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "20",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2026-05-19",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.7",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-05-19",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "151",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-05-19",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AFP (Alpha-Fetoprotein)",
+    "value": "6.4",
+    "unit": "ng/mL",
+    "refRange": "0-8.3",
+    "flag": false,
+    "date": "2026-05-19",
+    "category": "Tumor Markers",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.2",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.4",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.92",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2026-04-21",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "135",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.1",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "78",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.5",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "11.1",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "70",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "48",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-04-21",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "150",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "19",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2026-04-21",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.6",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-04-21",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "146",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-04-21",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.1",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.4",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.90",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2026-03-24",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "135",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.1",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "80",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.6",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "11.3",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "68",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "47",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-03-24",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "148",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "18",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2026-03-24",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.6",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-03-24",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "142",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "HbA1c",
+    "value": "6.9",
+    "unit": "%",
+    "refRange": "4.0-5.6",
+    "flag": true,
+    "date": "2026-03-24",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.0",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.4",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.88",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2026-02-10",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "135",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.2",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "83",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.7",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "11.5",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "66",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "46",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2026-02-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "145",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": false,
+    "date": "2026-02-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "17",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2026-02-10",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.5",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2026-02-10",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "139",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2026-02-10",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.0",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.4",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.86",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2025-12-09",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "136",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": false,
+    "date": "2025-12-09",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.2",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "86",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.8",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "11.7",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "62",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "45",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2025-12-09",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "141",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": false,
+    "date": "2025-12-09",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "16",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2025-12-09",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.3",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2025-12-09",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "144",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "HbA1c",
+    "value": "7.2",
+    "unit": "%",
+    "refRange": "4.0-5.6",
+    "flag": true,
+    "date": "2025-12-09",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AFP (Alpha-Fetoprotein)",
+    "value": "5.8",
+    "unit": "ng/mL",
+    "refRange": "0-8.3",
+    "flag": false,
+    "date": "2025-12-09",
+    "category": "Tumor Markers",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "2.2",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "Liver Panel",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "INR",
+    "value": "1.4",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "Liver Panel",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.92",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2025-09-09",
+    "category": "Chemistry",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Sodium",
+    "value": "134",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "Electrolytes",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.1",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "Liver Panel",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Platelets",
+    "value": "81",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "CBC / Hematology",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "WBC",
+    "value": "3.6",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "CBC / Hematology",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "11.3",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "CBC / Hematology",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "AST",
+    "value": "71",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "Liver Panel",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "ALT",
+    "value": "49",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2025-09-09",
+    "category": "Liver Panel",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "151",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "Liver Panel",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "BUN",
+    "value": "19",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2025-09-09",
+    "category": "Chemistry",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.4",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2025-09-09",
+    "category": "Electrolytes",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "171",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2025-09-09",
+    "category": "Endocrine",
+    "facility": "University Medical Center (inpatient)"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "1.9",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2025-06-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.4",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2025-06-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.84",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2025-06-10",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "136",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": false,
+    "date": "2025-06-10",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.3",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2025-06-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "92",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2025-06-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "3.9",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2025-06-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "12.1",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": false,
+    "date": "2025-06-10",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "64",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2025-06-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "47",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2025-06-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "138",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": false,
+    "date": "2025-06-10",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "15",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2025-06-10",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.2",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2025-06-10",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "148",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2025-06-10",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "HbA1c",
+    "value": "7.6",
+    "unit": "%",
+    "refRange": "4.0-5.6",
+    "flag": true,
+    "date": "2025-06-10",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AFP (Alpha-Fetoprotein)",
+    "value": "5.1",
+    "unit": "ng/mL",
+    "refRange": "0-8.3",
+    "flag": false,
+    "date": "2025-06-10",
+    "category": "Tumor Markers",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Bilirubin, Total",
+    "value": "1.8",
+    "unit": "mg/dL",
+    "refRange": "0.2-1.2",
+    "flag": true,
+    "date": "2025-03-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "INR",
+    "value": "1.3",
+    "unit": "",
+    "refRange": "0.8-1.2",
+    "flag": true,
+    "date": "2025-03-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Creatinine",
+    "value": "0.82",
+    "unit": "mg/dL",
+    "refRange": "0.59-1.04",
+    "flag": false,
+    "date": "2025-03-11",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Sodium",
+    "value": "137",
+    "unit": "mEq/L",
+    "refRange": "136-145",
+    "flag": false,
+    "date": "2025-03-11",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Albumin",
+    "value": "3.4",
+    "unit": "g/dL",
+    "refRange": "3.5-5.0",
+    "flag": true,
+    "date": "2025-03-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Platelets",
+    "value": "98",
+    "unit": "×10³/µL",
+    "refRange": "150-400",
+    "flag": true,
+    "date": "2025-03-11",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "WBC",
+    "value": "4.1",
+    "unit": "×10³/µL",
+    "refRange": "4.5-11.0",
+    "flag": true,
+    "date": "2025-03-11",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Hemoglobin",
+    "value": "12.4",
+    "unit": "g/dL",
+    "refRange": "12.0-15.5",
+    "flag": false,
+    "date": "2025-03-11",
+    "category": "CBC / Hematology",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "AST",
+    "value": "58",
+    "unit": "U/L",
+    "refRange": "10-40",
+    "flag": true,
+    "date": "2025-03-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "ALT",
+    "value": "44",
+    "unit": "U/L",
+    "refRange": "7-56",
+    "flag": false,
+    "date": "2025-03-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Alkaline Phosphatase (ALP)",
+    "value": "132",
+    "unit": "U/L",
+    "refRange": "44-147",
+    "flag": false,
+    "date": "2025-03-11",
+    "category": "Liver Panel",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "BUN",
+    "value": "13",
+    "unit": "mg/dL",
+    "refRange": "7-20",
+    "flag": false,
+    "date": "2025-03-11",
+    "category": "Chemistry",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Potassium",
+    "value": "4.1",
+    "unit": "mEq/L",
+    "refRange": "3.5-5.0",
+    "flag": false,
+    "date": "2025-03-11",
+    "category": "Electrolytes",
+    "facility": "Quest Diagnostics"
+   },
+   {
+    "name": "Glucose (Fasting)",
+    "value": "152",
+    "unit": "mg/dL",
+    "refRange": "70-99",
+    "flag": true,
+    "date": "2025-03-11",
+    "category": "Endocrine",
+    "facility": "Quest Diagnostics"
+   }
+  ],
+  "mi_readings": [
+   {
+    "ts": 1795939200000,
+    "date": "2026-11-29",
+    "weight": 185.9,
+    "flag": false
+   },
+   {
+    "ts": 1795852800000,
+    "date": "2026-11-28",
+    "weight": 185.3,
+    "flag": false,
+    "bp_s": 106,
+    "bp_d": 65,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 148
+   },
+   {
+    "ts": 1795766400000,
+    "date": "2026-11-27",
+    "weight": 184.8,
+    "flag": false
+   },
+   {
+    "ts": 1795680000000,
+    "date": "2026-11-26",
+    "weight": 184.2,
+    "flag": false,
+    "bp_s": 104,
+    "bp_d": 63,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 134
+   },
+   {
+    "ts": 1795593600000,
+    "date": "2026-11-25",
+    "weight": 183.7,
+    "flag": false
+   },
+   {
+    "ts": 1795507200000,
+    "date": "2026-11-24",
+    "weight": 183.1,
+    "flag": false,
+    "bp_s": 109,
+    "bp_d": 66,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 150
+   },
+   {
+    "ts": 1795420800000,
+    "date": "2026-11-23",
+    "weight": 182.6,
+    "flag": false
+   },
+   {
+    "ts": 1795334400000,
+    "date": "2026-11-22",
+    "weight": 182,
+    "flag": false,
+    "bp_s": 107,
+    "bp_d": 64,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 136
+   },
+   {
+    "ts": 1795248000000,
+    "date": "2026-11-21",
+    "weight": 181.5,
+    "flag": false
+   },
+   {
+    "ts": 1795161600000,
+    "date": "2026-11-20",
+    "weight": 180.9,
+    "flag": false,
+    "bp_s": 105,
+    "bp_d": 62,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 152
+   },
+   {
+    "ts": 1795075200000,
+    "date": "2026-11-19",
+    "weight": 180.4,
+    "flag": false
+   },
+   {
+    "ts": 1794988800000,
+    "date": "2026-11-18",
+    "weight": 179.8,
+    "flag": false,
+    "bp_s": 110,
+    "bp_d": 65,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 138
+   },
+   {
+    "ts": 1794902400000,
+    "date": "2026-11-17",
+    "weight": 179.3,
+    "flag": false
+   },
+   {
+    "ts": 1794816000000,
+    "date": "2026-11-16",
+    "weight": 191.8,
+    "flag": false,
+    "bp_s": 108,
+    "bp_d": 63,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 154
+   },
+   {
+    "ts": 1794729600000,
+    "date": "2026-11-15",
+    "weight": 191.2,
+    "flag": false
+   },
+   {
+    "ts": 1794643200000,
+    "date": "2026-11-14",
+    "weight": 190.7,
+    "flag": false,
+    "bp_s": 106,
+    "bp_d": 66,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 140
+   },
+   {
+    "ts": 1794556800000,
+    "date": "2026-11-13",
+    "weight": 190.1,
+    "flag": false
+   },
+   {
+    "ts": 1794470400000,
+    "date": "2026-11-12",
+    "weight": 189.6,
+    "flag": false,
+    "bp_s": 104,
+    "bp_d": 64,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 156
+   },
+   {
+    "ts": 1794384000000,
+    "date": "2026-11-11",
+    "weight": 189,
+    "flag": false
+   },
+   {
+    "ts": 1794297600000,
+    "date": "2026-11-10",
+    "weight": 188.5,
+    "flag": false,
+    "bp_s": 109,
+    "bp_d": 62,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 142
+   },
+   {
+    "ts": 1794211200000,
+    "date": "2026-11-09",
+    "weight": 187.9,
+    "flag": false
+   },
+   {
+    "ts": 1794124800000,
+    "date": "2026-11-08",
+    "weight": 187.4,
+    "flag": false,
+    "bp_s": 107,
+    "bp_d": 65,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 158
+   },
+   {
+    "ts": 1794038400000,
+    "date": "2026-11-07",
+    "weight": 186.8,
+    "flag": false
+   },
+   {
+    "ts": 1793952000000,
+    "date": "2026-11-06",
+    "weight": 186.3,
+    "flag": false,
+    "bp_s": 105,
+    "bp_d": 63,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 144
+   },
+   {
+    "ts": 1793865600000,
+    "date": "2026-11-05",
+    "weight": 185.7,
+    "flag": false
+   },
+   {
+    "ts": 1793779200000,
+    "date": "2026-11-04",
+    "weight": 185.2,
+    "flag": false,
+    "bp_s": 110,
+    "bp_d": 66,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 160
+   },
+   {
+    "ts": 1793692800000,
+    "date": "2026-11-03",
+    "weight": 184.6,
+    "flag": false
+   },
+   {
+    "ts": 1793606400000,
+    "date": "2026-11-02",
+    "weight": 184.1,
+    "flag": false,
+    "bp_s": 108,
+    "bp_d": 64,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 146
+   },
+   {
+    "ts": 1793520000000,
+    "date": "2026-11-01",
+    "weight": 183.5,
+    "flag": false
+   },
+   {
+    "ts": 1793433600000,
+    "date": "2026-10-31",
+    "weight": 183,
+    "flag": false,
+    "bp_s": 106,
+    "bp_d": 62,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 132
+   },
+   {
+    "ts": 1793347200000,
+    "date": "2026-10-30",
+    "weight": 182.4,
+    "flag": false
+   },
+   {
+    "ts": 1793260800000,
+    "date": "2026-10-29",
+    "weight": 181.9,
+    "flag": false,
+    "bp_s": 104,
+    "bp_d": 65,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 148
+   },
+   {
+    "ts": 1793174400000,
+    "date": "2026-10-28",
+    "weight": 181.3,
+    "flag": false
+   },
+   {
+    "ts": 1793088000000,
+    "date": "2026-10-27",
+    "weight": 180.8,
+    "flag": false,
+    "bp_s": 109,
+    "bp_d": 63,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 134
+   },
+   {
+    "ts": 1793001600000,
+    "date": "2026-10-26",
+    "weight": 193.3,
+    "flag": false
+   },
+   {
+    "ts": 1792915200000,
+    "date": "2026-10-25",
+    "weight": 192.7,
+    "flag": false,
+    "bp_s": 107,
+    "bp_d": 66,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 150
+   },
+   {
+    "ts": 1792828800000,
+    "date": "2026-10-24",
+    "weight": 192.2,
+    "flag": false
+   },
+   {
+    "ts": 1792742400000,
+    "date": "2026-10-23",
+    "weight": 191.6,
+    "flag": false,
+    "bp_s": 105,
+    "bp_d": 64,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 136
+   },
+   {
+    "ts": 1792656000000,
+    "date": "2026-10-22",
+    "weight": 191.1,
+    "flag": false
+   },
+   {
+    "ts": 1792569600000,
+    "date": "2026-10-21",
+    "weight": 190.5,
+    "flag": false,
+    "bp_s": 110,
+    "bp_d": 62,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 152
+   },
+   {
+    "ts": 1792483200000,
+    "date": "2026-10-20",
+    "weight": 190,
+    "flag": false
+   },
+   {
+    "ts": 1792396800000,
+    "date": "2026-10-19",
+    "weight": 189.4,
+    "flag": false,
+    "bp_s": 108,
+    "bp_d": 65,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 138
+   },
+   {
+    "ts": 1792310400000,
+    "date": "2026-10-18",
+    "weight": 188.9,
+    "flag": false
+   },
+   {
+    "ts": 1792224000000,
+    "date": "2026-10-17",
+    "weight": 188.3,
+    "flag": false,
+    "bp_s": 106,
+    "bp_d": 63,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 154
+   },
+   {
+    "ts": 1792137600000,
+    "date": "2026-10-16",
+    "weight": 187.8,
+    "flag": false
+   },
+   {
+    "ts": 1792051200000,
+    "date": "2026-10-15",
+    "weight": 187.2,
+    "flag": false,
+    "bp_s": 104,
+    "bp_d": 66,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 140
+   },
+   {
+    "ts": 1791964800000,
+    "date": "2026-10-14",
+    "weight": 186.7,
+    "flag": false
+   },
+   {
+    "ts": 1791878400000,
+    "date": "2026-10-13",
+    "weight": 186.1,
+    "flag": false,
+    "bp_s": 109,
+    "bp_d": 64,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 156
+   },
+   {
+    "ts": 1791792000000,
+    "date": "2026-10-12",
+    "weight": 185.6,
+    "flag": false
+   },
+   {
+    "ts": 1791705600000,
+    "date": "2026-10-11",
+    "weight": 185,
+    "flag": false,
+    "bp_s": 107,
+    "bp_d": 62,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 142
+   },
+   {
+    "ts": 1791619200000,
+    "date": "2026-10-10",
+    "weight": 184.5,
+    "flag": false
+   },
+   {
+    "ts": 1791532800000,
+    "date": "2026-10-09",
+    "weight": 183.9,
+    "flag": false,
+    "bp_s": 105,
+    "bp_d": 65,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 158
+   },
+   {
+    "ts": 1791446400000,
+    "date": "2026-10-08",
+    "weight": 183.4,
+    "flag": false
+   },
+   {
+    "ts": 1791360000000,
+    "date": "2026-10-07",
+    "weight": 182.8,
+    "flag": false,
+    "bp_s": 110,
+    "bp_d": 63,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 144
+   },
+   {
+    "ts": 1791273600000,
+    "date": "2026-10-06",
+    "weight": 182.3,
+    "flag": false
+   },
+   {
+    "ts": 1791187200000,
+    "date": "2026-10-05",
+    "weight": 194.8,
+    "flag": false,
+    "bp_s": 108,
+    "bp_d": 66,
+    "hr": 74,
+    "o2": 96,
+    "glucose": 160
+   },
+   {
+    "ts": 1791100800000,
+    "date": "2026-10-04",
+    "weight": 194.2,
+    "flag": false
+   },
+   {
+    "ts": 1791014400000,
+    "date": "2026-10-03",
+    "weight": 193.7,
+    "flag": false,
+    "bp_s": 106,
+    "bp_d": 64,
+    "hr": 72,
+    "o2": 96,
+    "glucose": 146
+   },
+   {
+    "ts": 1790928000000,
+    "date": "2026-10-02",
+    "weight": 193.1,
+    "flag": false
+   },
+   {
+    "ts": 1790841600000,
+    "date": "2026-10-01",
+    "weight": 192.6,
+    "flag": false,
+    "bp_s": 104,
+    "bp_d": 62,
+    "hr": 70,
+    "o2": 96,
+    "glucose": 132
+   }
+  ],
+  "mi_appointments": [
+   {
+    "id": 1800000050,
+    "title": "Transplant Evaluation: Hepatology and Coordinator",
+    "provider": "Dr. Priya Raman, MD",
+    "specialty": "Transplant Hepatology",
+    "facility": "University Medical Center, Liver Transplant Program",
+    "date": "2026-02-03",
+    "time": "9:00 AM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "Start of the transplant evaluation. Education class, coordinator visit, labs.",
+    "status": "completed"
+   },
+   {
+    "id": 1800000051,
+    "title": "Transplant Evaluation: Surgery Consult",
+    "provider": "Dr. Rebecca Walsh, MD",
+    "specialty": "Abdominal Transplant Surgery",
+    "facility": "University Medical Center, Transplant Center",
+    "date": "2026-03-10",
+    "time": "1:30 PM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "Surgical evaluation. Reviewed CT and the risks of surgery.",
+    "status": "completed"
+   },
+   {
+    "id": 1800000052,
+    "title": "Dental Clearance",
+    "provider": "Dr. Lisa Grant, DDS",
+    "specialty": "Dentistry",
+    "facility": "Riverside Dental",
+    "date": "2026-03-17",
+    "time": "10:00 AM",
+    "phone": "(555) 610-2200",
+    "address": "88 Riverside Ave",
+    "notes": "Required before listing. Cleared, no work needed.",
+    "status": "completed"
+   },
+   {
+    "id": 1800000053,
+    "title": "Transplant Selection Committee Result",
+    "provider": "Jordan Ellis, RN",
+    "specialty": "Liver Transplant",
+    "facility": "University Medical Center, Liver Transplant Program",
+    "date": "2026-04-21",
+    "time": "3:00 PM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "Approved and listed for liver transplant. Keep the phone on and stay within reach of the center.",
+    "status": "completed"
+   },
+   {
+    "id": 1800000054,
+    "title": "Hepatology Follow-up",
+    "provider": "Dr. Priya Raman, MD",
+    "specialty": "Transplant Hepatology",
+    "facility": "University Medical Center, Liver Transplant Program",
+    "date": "2026-10-20",
+    "time": "10:00 AM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "Diuretics unchanged. Paracentesis every 3 weeks. Discussed MELD and waiting time.",
+    "status": "completed"
+   },
+   {
+    "id": 1800000055,
+    "title": "Dietitian Visit",
+    "provider": "Anna Brooks, RD",
+    "specialty": "Nutrition",
+    "facility": "University Medical Center, Liver Transplant Program",
+    "date": "2026-11-03",
+    "time": "2:00 PM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "Sodium 2,000 mg a day, protein at every meal, a late-evening snack.",
+    "status": "completed"
+   },
+   {
+    "id": 1800000056,
+    "title": "MRI Liver (cancer screening)",
+    "provider": "Dr. Alan Reed (Radiology)",
+    "specialty": "Radiology",
+    "facility": "University Medical Center",
+    "date": "2026-11-03",
+    "time": "8:00 AM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "Every 6 months while listed.",
+    "status": "completed",
+    "kind": "test"
+   },
+   {
+    "id": 1800000057,
+    "title": "Large-Volume Paracentesis",
+    "provider": "Dr. Henry Cole, MD",
+    "specialty": "Interventional Radiology",
+    "facility": "University Medical Center",
+    "date": "2026-11-17",
+    "time": "8:00 AM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "6.2 liters removed.",
+    "status": "completed",
+    "kind": "test"
+   },
+   {
+    "id": 1800000058,
+    "title": "Large-Volume Paracentesis",
+    "provider": "Dr. Henry Cole, MD",
+    "specialty": "Interventional Radiology",
+    "facility": "University Medical Center",
+    "date": "2026-12-08",
+    "time": "8:00 AM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "Every 3 weeks. Labs before. Bring a driver.",
+    "status": "upcoming",
+    "kind": "test",
+    "prepInstructions": "Labs at 7:00 AM. Eat a light breakfast. Bring a driver.",
+    "reminder": true,
+    "urgency": "normal"
+   },
+   {
+    "id": 1800000059,
+    "title": "Hepatology Follow-up",
+    "provider": "Dr. Priya Raman, MD",
+    "specialty": "Transplant Hepatology",
+    "facility": "University Medical Center, Liver Transplant Program",
+    "date": "2026-12-15",
+    "time": "10:00 AM",
+    "phone": "(555) 294-8800",
+    "address": "1200 University Blvd",
+    "notes": "Discuss: weight gain between taps, sodium 130, MELD trend, the LI-RADS 3 nodule.",
+    "status": "upcoming",
+    "prepInstructions": "Bring the weight log and the medicine list.",
+    "reminder": true,
+    "urgency": "high"
+   }
+  ],
+  "mi_symptoms": [
+   {
+    "id": 1800000070,
+    "name": "Abdominal swelling",
+    "severity": "Moderate",
+    "date": "2026-11-14",
+    "notes": "Belly tight, short of breath lying flat. Weight up 9 lb since the last tap."
+   },
+   {
+    "id": 1800000071,
+    "name": "Muscle cramps",
+    "severity": "Mild",
+    "date": "2026-10-30",
+    "notes": "Legs at night, since the diuretic increase."
+   },
+   {
+    "id": 1800000072,
+    "name": "Fatigue",
+    "severity": "Moderate",
+    "date": "2026-11-21",
+    "notes": "Naps most afternoons."
+   }
+  ],
+  "mi_lab_custom_ranges": {},
+  "mi_emergency_contacts": [
+   {
+    "id": 1800000060,
+    "name": "Robert Morales",
+    "relationship": "Spouse",
+    "phone": "(555) 318-6690",
+    "email": "robert.morales@example.com",
+    "primary": true,
+    "authority": "Medical power of attorney",
+    "documentAt": "Copy on file at University Medical Center Liver Transplant Program"
+   },
+   {
+    "id": 1800000061,
+    "name": "Elena Morales",
+    "relationship": "Daughter",
+    "phone": "(555) 402-1187",
+    "email": "elena.morales@example.com",
+    "primary": false
+   }
+  ],
+  "mi_pharmacies": [
+   {
+    "id": 1800000070,
+    "name": "City Pharmacy",
+    "type": "Retail",
+    "phone": "(555) 612-4400",
+    "fax": "(555) 612-4409",
+    "address": "2140 Riverside Ave, Springfield",
+    "hours": "Mon-Fri 9-8, Sat 9-5, Sun 10-4",
+    "notes": "Diuretics, lactulose, insulin, vitamins.",
+    "primary": true
+   },
+   {
+    "id": 1800000071,
+    "name": "University Medical Center Specialty Pharmacy",
+    "type": "Specialty",
+    "phone": "(555) 294-8700",
+    "fax": "(555) 294-8709",
+    "address": "1200 University Blvd, Level 1",
+    "hours": "Mon-Fri 8-6",
+    "notes": "Rifaximin (prior authorization renewed each year).",
+    "primary": false
+   }
+  ],
+  "mi_diagnostics": [
+   {
+    "id": 1800000080,
+    "name": "MRI Liver with Contrast (cancer screening)",
+    "date": "2026-11-03",
+    "orderedBy": "Dr. Priya Raman, MD",
+    "readingProvider": "Dr. Alan Reed (Radiology)",
+    "facility": "University Medical Center",
+    "relatedCondition": "MASH Cirrhosis",
+    "impression": "Cirrhotic liver with moderate ascites. Stable 8 mm LI-RADS 3 nodule in segment 6. No LI-RADS 4 or 5 lesion. Splenomegaly 15 cm."
+   },
+   {
+    "id": 1800000081,
+    "name": "MRI Liver with Contrast (cancer screening)",
+    "date": "2026-05-05",
+    "orderedBy": "Dr. Priya Raman, MD",
+    "readingProvider": "Dr. Alan Reed (Radiology)",
+    "facility": "University Medical Center",
+    "relatedCondition": "MASH Cirrhosis",
+    "impression": "Cirrhosis with ascites. New 8 mm LI-RADS 3 nodule in segment 6; follow up in 6 months."
+   },
+   {
+    "id": 1800000082,
+    "name": "Echocardiogram with Bubble Study (transplant evaluation)",
+    "date": "2026-02-24",
+    "orderedBy": "Dr. Priya Raman, MD",
+    "readingProvider": "Dr. Nina Patel (Cardiology)",
+    "facility": "University Medical Center",
+    "relatedCondition": "Transplant evaluation",
+    "impression": "Normal heart size and pumping (EF 60%). No sign of a lung-blood-vessel shunt. Estimated lung pressure normal."
+   },
+   {
+    "id": 1800000083,
+    "name": "Liver Elastography (FibroScan)",
+    "date": "2023-02-14",
+    "orderedBy": "Dr. Michael Torres, MD",
+    "readingProvider": "Dr. Priya Raman, MD",
+    "facility": "University Medical Center",
+    "relatedCondition": "MASH Cirrhosis",
+    "impression": "Liver stiffness 24.6 kPa, consistent with cirrhosis. CAP 312 dB/m (fatty liver)."
+   }
+  ],
+  "mi_notes": [
+   {
+    "id": "1800000090",
+    "title": "Questions for Dr. Raman, December visit",
+    "pinned": true,
+    "tag": "General",
+    "date": "2026-11-24",
+    "preview": "Ask about the weight gain between paracentesis visits and what my MELD means for the wait.",
+    "sections": [
+     {
+      "id": "s1",
+      "type": "text",
+      "header": "Notes",
+      "body": "- Weight goes up about 9 lb between taps. Is that expected?\n- Sodium was 130. Should I change how much water I drink?\n- What does a MELD in the low 20s mean for the wait at UMC?\n- The MRI nodule is still LI-RADS 3. When is the next scan?\n- Rifaximin authorization: who renews it in June?"
+     }
+    ]
+   }
+  ],
+  "mi_care_stage": {
+   "liverState": {
+    "value": "decompensated_cirrhosis",
+    "response": "declared"
+   },
+   "transplantStatus": {
+    "value": "waitlisted",
+    "response": "declared"
+   },
+   "etiology": {
+    "values": [
+     "masld_mash"
+    ],
+    "otherText": null,
+    "response": "declared"
+   },
+   "fibrosis": null,
+   "provenance": "patient",
+   "history": [
+    {
+     "id": "demo-pre-stage-1",
+     "at": "2025-05-20T12:00:00.000Z",
+     "by": "patient",
+     "recordedBy": null,
+     "liverState": {
+      "value": "decompensated_cirrhosis",
+      "response": "declared"
+     },
+     "transplantStatus": {
+      "value": "none",
+      "response": "declared"
+     },
+     "etiology": {
+      "values": [
+       "masld_mash"
+      ],
+      "otherText": null,
+      "response": "declared"
+     },
+     "fibrosis": null,
+     "provenance": "patient",
+     "supportingConditionId": null,
+     "note": null
+    },
+    {
+     "id": "demo-pre-stage-2",
+     "at": "2026-02-03T12:00:00.000Z",
+     "by": "patient",
+     "recordedBy": null,
+     "liverState": {
+      "value": "decompensated_cirrhosis",
+      "response": "declared"
+     },
+     "transplantStatus": {
+      "value": "in_evaluation",
+      "response": "declared"
+     },
+     "etiology": {
+      "values": [
+       "masld_mash"
+      ],
+      "otherText": null,
+      "response": "declared"
+     },
+     "fibrosis": null,
+     "provenance": "patient",
+     "supportingConditionId": null,
+     "note": null
+    },
+    {
+     "id": "demo-pre-stage-3",
+     "at": "2026-04-21T12:00:00.000Z",
+     "by": "patient",
+     "recordedBy": null,
+     "liverState": {
+      "value": "decompensated_cirrhosis",
+      "response": "declared"
+     },
+     "transplantStatus": {
+      "value": "waitlisted",
+      "response": "declared"
+     },
+     "etiology": {
+      "values": [
+       "masld_mash"
+      ],
+      "otherText": null,
+      "response": "declared"
+     },
+     "fibrosis": null,
+     "provenance": "patient",
+     "supportingConditionId": null,
+     "note": null
+    }
+   ],
+   "suggestionsDismissed": [],
+   "updatedAt": 1776772800000
+  },
+  "mi_med_events": [
+   {
+    "id": "1800000044|changed|dose|2025-07-15T14:00:00.000Z",
+    "medId": "1800000044",
+    "name": "Carvedilol",
+    "event": "changed",
+    "field": "dose",
+    "from": "3.125 mg",
+    "to": "6.25 mg",
+    "at": "2025-07-15T14:00:00.000Z",
+    "source": "patient"
+   },
+   {
+    "id": "1800000040|changed|dose|2026-05-19T15:30:00.000Z",
+    "medId": "1800000040",
+    "name": "Spironolactone",
+    "event": "changed",
+    "field": "dose",
+    "from": "50 mg",
+    "to": "100 mg",
+    "at": "2026-05-19T15:30:00.000Z",
+    "source": "patient"
+   },
+   {
+    "id": "1800000041|changed|dose|2026-05-19T15:31:00.000Z",
+    "medId": "1800000041",
+    "name": "Furosemide",
+    "event": "changed",
+    "field": "dose",
+    "from": "20 mg",
+    "to": "40 mg",
+    "at": "2026-05-19T15:31:00.000Z",
+    "source": "patient"
+   },
+   {
+    "id": "1800000042|changed|frequency|2025-09-12T13:00:00.000Z",
+    "medId": "1800000042",
+    "name": "Lactulose",
+    "event": "changed",
+    "field": "frequency",
+    "from": "Twice daily",
+    "to": "Three times daily",
+    "at": "2025-09-12T13:00:00.000Z",
+    "source": "patient"
+   },
+   {
+    "id": "1800000045|changed|dose|2026-03-24T16:00:00.000Z",
+    "medId": "1800000045",
+    "name": "Insulin Glargine",
+    "event": "changed",
+    "field": "dose",
+    "from": "14 units",
+    "to": "18 units",
+    "at": "2026-03-24T16:00:00.000Z",
+    "source": "patient"
+   },
+   {
+    "id": "1800000049|stopped|status|2025-05-13T15:00:00.000Z",
+    "medId": "1800000049",
+    "name": "Metformin",
+    "event": "stopped",
+    "field": "status",
+    "from": "1,000 mg twice daily",
+    "to": "stopped",
+    "at": "2025-05-13T15:00:00.000Z",
+    "source": "patient"
+   }
+  ],
+  "mi_demo_meld": {
+   "dialysisLast7Days": false
+  }
+ }
+}
