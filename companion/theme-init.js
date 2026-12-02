@@ -9,7 +9,7 @@
 // DEFAULT_THEME must match src/lib/theme.js (pinned by scripts/testTheme.mjs).
 (function () {
   var DEFAULT_THEME = 'light'; // light blue for everyone since v1.103.0 (DEC-126)
-  var SHOW_CHOICE = true; // the demo build sets both of these (scripts/build-demo.mjs)
+  var SHOW_CHOICE = false; // the demo build sets both of these (scripts/build-demo.mjs)
   var KEY = 'insina_theme';
   var theme = null;
   try {

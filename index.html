@@ -1,291 +1,1042 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <!-- Keep the app out of search results; the public pages are at the site root (DEC-170). -->
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Insina Health Demo</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #EEF5FC; /* DEC-126: the demo opens in light blue */
-      color: #1B2B3A;
-      font-family: 'Sora', system-ui, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px 16px;
+<meta charset="utf-8" />
+<!-- Content-Security-Policy (AUDIT_SEC_02 F-08). GitHub Pages can't set response
+     headers, so this meta tag is the enforcement point, the same model as /app/.
+     script-src 'self' only (all JS is external in /assets/landing.js; the one inline
+     script element is the JSON-LD data block, which browsers never run). style-src
+     'unsafe-inline' is accepted debt: the page uses an inline <style> block and inline
+     style="" attributes. img-src 'self': the list tick and cross icons are files in
+     /assets/, not data: URIs. fonts.googleapis.com (CSS) and fonts.gstatic.com (font
+     files) are the only third-party origins; the page makes no script-driven network
+     calls. No frames, no plugins. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Insina Health · Organize. Educate. Prepare.</title>
+<meta name="description" content="Insina Health is a patient-controlled personal health assistant for people managing complex medical care, starting with liver disease and transplantation. Organize your records, understand your health information, and prepare for what's next. An informational tool, not a medical device." />
+<meta property="og:title" content="Insina Health · Your medical care is complicated. Understanding it shouldn't be." />
+<meta property="og:description" content="Organize your records, understand your health information, and prepare for what's next. Built by a liver transplant recipient. Your record stays under your control. An informational tool, not a medical device." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:description" content="Organize your records, understand your health information, and prepare for what's next. Built by a liver transplant recipient. Your record stays under your control. An informational tool, not a medical device." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://insinahealth.com/" />
+<meta name="theme-color" content="#F8FBFE" />
+<link rel="canonical" href="https://insinahealth.com/" />
+<meta property="og:site_name" content="Insina Health" />
+<meta property="og:image" content="https://insinahealth.com/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Insina Health: Your medical care is complicated. Understanding it shouldn't be. Shown on a laptop and a phone." />
+<meta name="twitter:title" content="Insina Health · Your medical care is complicated. Understanding it shouldn't be." />
+<meta name="twitter:image" content="https://insinahealth.com/assets/og-image.jpg" />
+<!-- Structured data for search engines and AI answer tools. The FAQ part is generated from the questions on this page; keep them in step. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://insinahealth.com/#org",
+   "name": "Insina Health",
+   "legalName": "Insina Health, LLC",
+   "url": "https://insinahealth.com/",
+   "logo": "https://insinahealth.com/assets/logo.png",
+   "email": "hello@insinahealth.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Greg Butler",
+    "jobTitle": "Founder"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://insinahealth.com/#site",
+   "name": "Insina Health",
+   "url": "https://insinahealth.com/",
+   "publisher": {
+    "@id": "https://insinahealth.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Insina Health",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Web browser, iPhone, Android",
+   "url": "https://insinahealth.com/",
+   "publisher": {
+    "@id": "https://insinahealth.com/#org"
+   },
+   "description": "A patient-controlled personal health assistant for people managing complex medical care, starting with liver disease and transplantation. It brings medical records together in one encrypted record on the user's own device, explains health information in plain language, and prepares the user for what's next in their medical care. It is an informational tool, not a medical device.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "The personal health record is free. Insina AI is an optional paid plan."
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://insinahealth.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does Insina Health cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your health record is free. Insina AI is an optional paid plan, and its pricing will be announced before launch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to enter my entire medical history to get started?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Start with the information you have, and build your health record over time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Insina replace MyChart or other patient portals?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Insina works alongside your patient portals. It brings information from your different healthcare providers together in one health record that you control."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which medical records can I add?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can connect to health systems that use Epic, import the health summary files many patient portals let you download, and upload PDFs and photos of lab reports. Reading PDFs and photos uses Insina AI. You can also enter information yourself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I have to use AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. AI is optional. You can organize your records, track your health, and create reports without it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use Insina if I don't have liver disease?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Insina is designed for people managing complex medical care, starting with liver disease and transplantation. Its record, tracking, and report features are useful for many other health conditions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is my health record stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your health record is encrypted and stored on your device. If you turn on Google Drive sync, an encrypted copy is also saved in your own Google Drive account and kept up to date, so your computer and phone share the same record."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a Google account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if you want to sync your record to Google Drive or bring appointments in from Google Calendar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens if I lose my phone or computer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If you sync to Google Drive or keep a backup file, you can restore your record on a new device with your password or recovery key. Without a backup or another copy, a record stored only on the lost device can't be recovered."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens if I forget my password?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your recovery key unlocks your record. Insina never receives your password, your recovery key, or your record, so if you lose both your password and your recovery key, no one can restore access to your record."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Insina AI receive my personal information?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When you use Insina AI, the information your request needs is sent to Anthropic's Claude for processing. Names, birth dates, and contact details are removed from text first, using automated matching that isn't perfect. Photos and scans are sent as they are, so cross out or leave out personal details before you upload them. The Privacy Policy explains the details."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my medical information sold?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Insina does not sell your information or use it to train AI."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Insina covered by HIPAA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Insina is not a healthcare provider, health plan, or healthcare clearinghouse, and it doesn't act for one, so the HIPAA Privacy Rule generally doesn't apply to the copy of your information you keep in Insina. Other laws do apply, including the Federal Trade Commission Act, the FTC's Health Breach Notification Rule, and state consumer health data laws. The Privacy Policy and the Consumer Health Data Notice explain more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can my caregiver use Insina?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You can keep a separate health record for each person you help, on the same device, with their permission."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I share information with my doctor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Create a report from your health record, review it, and print it or save it as a PDF to share. Insina doesn't send anything to your healthcare providers on its own."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I install the mobile companion?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No app store is needed. On an iPhone, open the mobile companion in Safari, tap the Share button, and choose Add to Home Screen. On an Android phone, open it in Chrome, open the menu, and choose Install app or Add to Home screen."
+     }
     }
-    .card {
-      text-align: center;
-      padding: 40px 32px;
-      background: #FFFFFF;
-      border: 1px solid #D9E6F2;
-      border-radius: 20px;
-      max-width: 380px;
-      width: 100%;
-    }
-    .logo { font-size: 28px; font-weight: 700; color: #1F6FB2; letter-spacing: -1px; margin-bottom: 8px; }
-    .sub  { font-size: 12px; color: #155A92; font-family: 'DM Mono', monospace; margin-bottom: 32px; }
-    .spinner {
-      width: 36px; height: 36px; border: 3px solid #D9E6F2;
-      border-top-color: #1F6FB2; border-radius: 50%;
-      animation: spin .8s linear infinite;
-      margin: 0 auto 20px;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .msg  { font-size: 13px; color: #33475A; margin-bottom: 12px; }
-    .pin  { font-size: 11px; color: #4E6275; font-family: 'DM Mono', monospace; }
-    .pin strong { color: #155A92; }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/png" href="/assets/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/hero-app.avif 672w, /assets/hero-app-2x.avif 1344w" imagesizes="(max-width: 1180px) min(600px, calc(100vw - 56px)), 600px" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="/assets/landing.js"></script>
+<style>
+:root{
+  /* DEC-126: the app's light blue palette. Text and accents meet 4.5:1 on white and on --bg. */
+  --bg:#EEF5FC; --tint:#E4EFF9; --tint-border:#D5E4F0;
+  --navy:#1B2B3A; --blue:#1F6FB2; --blue-hover:#155A92; --blue-tint:#DCEBFA;
+  --body:#33475A; --muted:#4E6275; --border:#D9E6F2;
+  --success:#257A4E; --danger:#B42318;
+  --footer:#0a1628;
+  --mono:'DM Mono',monospace; --serif:'DM Serif Display',serif; --sans:'Sora',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--navy);font-family:var(--sans);overflow-x:hidden;padding-bottom:42px}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+::selection{background:rgba(31,111,178,.18)}
+section[id]{scroll-margin-top:130px}
+.container{max-width:1120px;margin:0 auto;padding:0 28px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.center{text-align:center}
 
-    /* DEC-171: the chooser */
-    .chooser { display: none; max-width: 560px; width: 100%; }
-    .chooser.shown { display: block; }
-    .chooser h1 { font-size: 26px; font-weight: 700; color: #1B2B3A; letter-spacing: -0.5px; margin: 6px 0 6px; }
-    .chooser .lead { font-size: 15px; color: #33475A; line-height: 1.5; margin-bottom: 20px; }
-    .opt { display: block; background: #FFFFFF; border: 1.5px solid #D9E6F2; border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
-    a.opt:hover, a.opt:focus-visible { border-color: #1F6FB2; box-shadow: 0 4px 16px rgba(31,111,178,.12); outline: none; }
-    .opt .t { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #1B2B3A; }
-    .opt .d { display: block; font-size: 14px; color: #33475A; line-height: 1.5; margin-top: 6px; }
-    .opt .go { margin-left: auto; font-size: 14px; font-weight: 600; color: #1F6FB2; white-space: nowrap; }
-    .opt .tag { font-size: 11px; font-family: 'DM Mono', monospace; color: #155A92; background: #DCEBFA; border-radius: 20px; padding: 2px 8px; }
-    .opt.soon { opacity: .6; cursor: default; }
-    .opt.is-current { border-color: #1F6FB2; }
-    .note { font-size: 13px; color: #4E6275; line-height: 1.55; margin-top: 16px; }
-    .note strong { color: #155A92; }
-    .note a { color: #155A92; }
-    .status { font-size: 14px; color: #257A4E; margin-bottom: 14px; }
-  </style>
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.vis{opacity:1;transform:none}
+
+/* header */
+.site-head{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(248,251,254,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.site-head .container{height:112px;display:flex;align-items:center;gap:20px;max-width:none;padding-left:max(28px,calc((100% - 1064px) / 2));padding-right:28px}
+.brand img.brand-lockup{height:96px;width:auto}
+.navlinks{display:flex;gap:24px;flex:1;justify-content:center}
+.navlink{font-size:15px;font-weight:500;color:var(--body);transition:color .15s}
+.navlink:hover{color:var(--blue)}
+.head-actions{display:flex;gap:10px;margin-left:6px}
+.head-actions a{white-space:nowrap}
+/* phone and tablet menu: a details element, so it works without script */
+.mnav{display:none;position:relative;margin-left:auto}
+.head-actions+.mnav{margin-left:0}
+.mnav summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border);background:#fff;border-radius:10px;padding:8px 12px;font-size:14.5px;font-weight:600;color:var(--navy)}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav .ic{width:18px;height:18px}
+.mnav-panel{position:absolute;right:0;top:calc(100% + 10px);background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 18px 40px rgba(16,29,53,.16);padding:8px;min-width:230px;display:flex;flex-direction:column}
+.mnav-panel a{padding:11px 14px;border-radius:8px;font-size:15px;font-weight:500;color:var(--navy)}
+.mnav-panel a:hover{background:var(--tint)}
+.mnav-panel .mnav-cta{background:var(--blue);color:#fff;text-align:center;margin-top:6px;font-weight:600}
+.mnav-panel .mnav-cta:hover{background:var(--blue-hover)}
+
+/* buttons */
+.btn-p{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-family:var(--sans);font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;transition:background .2s,transform .2s}
+.btn-p:hover{background:var(--blue-hover);transform:translateY(-1px)}
+.btn-o{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--blue);border:1.5px solid var(--blue);font-family:var(--sans);font-weight:600;font-size:15px;padding:12px 23px;border-radius:10px;transition:background .2s}
+.btn-o:hover{background:var(--blue-tint)}
+.btn-p.sm{padding:9px 16px;font-size:14.5px}
+.btn-o.sm{padding:8px 15px;font-size:14.5px}
+.btn-o .ic,.btn-p .ic{width:16px;height:16px}
+
+/* type */
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.h1{font-family:var(--serif);font-weight:400;font-size:54px;color:var(--navy);letter-spacing:-1px;line-height:1.1}
+.h3{font-family:var(--serif);font-weight:400;font-size:36px;color:var(--navy);letter-spacing:-.5px;line-height:1.15}
+.lead{font-size:16.5px;color:var(--body);line-height:1.7;max-width:640px;margin:16px auto 0}
+.lead.left{margin-left:0}
+.sec{padding:88px 0}
+.tintband{background:var(--tint);border-top:1px solid var(--tint-border);border-bottom:1px solid var(--tint-border)}
+.white{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#F8FBFE 0%,#EEF5FC 78%);border-bottom:1px solid var(--border)}
+.hero .container{padding-top:168px;padding-bottom:80px}
+.hero-grid{display:grid;grid-template-columns:1fr 600px;gap:48px;align-items:center}
+/* Greg, 2026-11-30: the headline spans the page, one sentence per line, and the image sits below it */
+.hero-head{margin-bottom:8px}
+.h1-line{display:block}
+@media (min-width:1000px){.h1-line{white-space:nowrap}}
+.hero-grid>div{min-width:0}
+.hero-frame{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--blue);line-height:1.4;margin-bottom:14px}
+.hero-sub{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--blue);line-height:1.4;margin-top:18px}
+.hero-body{font-size:16px;color:var(--body);line-height:1.7;max-width:500px;margin-top:16px}
+.hero-ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-ctas.centered{justify-content:center}
+.cta-note{font-size:13.5px;color:var(--body);margin-top:12px}
+.lived-badge{display:inline-flex;align-items:center;gap:12px;margin-top:24px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 16px;color:var(--blue);max-width:500px;transition:box-shadow .2s}
+.lived-badge:hover{box-shadow:0 8px 22px rgba(16,29,53,.10)}
+.lived-badge .ic{width:28px;height:28px}
+.lived-badge span{font-size:14px;color:var(--body);line-height:1.5}
+.lived-badge b{color:var(--navy)}
+.hero-shot img{width:100%;height:auto;border-radius:14px}
+.hero-shot figcaption{font-size:13px;color:var(--body);margin-top:calc(-4.8% + 4px);position:relative;text-align:center}
+
+/* safety notice */
+.disc{padding:26px 0}
+.disc-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+.disc-box .ic{width:30px;height:30px;color:var(--blue);margin-top:1px}
+.disc-box p{font-size:15px;color:var(--navy);line-height:1.65}
+
+/* founder story */
+.story{max-width:920px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start}
+.founder-photo img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 10px 30px rgba(16,29,53,.15)}
+.story .h3{margin-top:4px;font-size:clamp(26px,6vw,30px)}.story p{font-size:16.5px;color:var(--body);line-height:1.75;margin-top:16px}
+.story .story-lead{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5vw,28px);color:var(--blue);margin-top:10px}
+.story .sig{font-weight:600;color:var(--navy);margin-top:24px}
+.story .sig span{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;text-align:left}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px;text-align:left}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px 22px;height:100%}
+.card .ic{width:32px;height:32px;color:var(--blue)}
+.card .dt{font-size:16px;font-weight:700;color:var(--navy);margin:12px 0 7px;line-height:1.35}
+.card .db{font-size:14px;color:var(--body);line-height:1.65}
+.card.noicon .dt{margin-top:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.step .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:12px}
+/* How it works: the patient journey */
+.journey{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;margin-top:40px;text-align:left}
+.journey .card .ic{width:36px;height:36px}
+.jname{font-family:var(--serif);font-size:27px;color:var(--navy);line-height:1.1;margin-top:12px}
+.journey .card .dt{margin-top:8px}
+.journey .card .db+.db{margin-top:8px}
+.jarrow{align-self:center;color:var(--blue);font-size:22px;line-height:1}
+.jdown{color:var(--blue);font-size:22px;line-height:1;margin:16px 0}
+.jresult{display:flex;gap:18px;align-items:center;max-width:760px;margin:0 auto;background:#fff;border:1.5px solid var(--blue);border-radius:14px;padding:22px 26px;text-align:left;box-shadow:0 8px 24px rgba(31,111,178,.08)}
+.jresult .jicon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--blue-tint);color:var(--blue);flex-shrink:0}
+.jresult .jicon .ic{width:40px;height:40px;stroke-width:1.6}
+.jresult .eyebrow{margin-bottom:4px}
+.jresult .jname{margin-top:0}
+.jresult p.jtext{font-size:15.5px;color:var(--body);line-height:1.6;margin-top:6px}
+
+/* reports */
+.rep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.rep-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;transition:box-shadow .2s,transform .2s}
+.rep-card:hover{box-shadow:0 12px 30px rgba(16,29,53,.12);transform:translateY(-2px)}
+.rep-card img{width:100%;height:auto;border:1px solid #E2E8F2;border-radius:4px}
+.rep-t{font-size:16px;font-weight:700;color:var(--navy);margin-top:14px}
+.rep-d{font-size:14px;color:var(--body);line-height:1.6;margin-top:6px;flex:1}
+.rep-link{font-size:14px;font-weight:600;color:var(--blue);margin-top:12px}
+.note{font-size:13.5px;color:var(--muted);margin-top:18px}
+
+/* two-column feature sections */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.two-col.wide-media{grid-template-columns:.9fr 1.1fr}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--body);line-height:1.55}
+.ticks li::before{content:"";flex-shrink:0;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--blue-tint) url("/assets/tick.svg") center/20px no-repeat}
+.ticks.cols{grid-template-columns:1fr 1fr;gap:12px 28px}
+.ticks b{color:var(--navy)}
+.phone{width:300px;max-width:100%;margin:0 auto;border:10px solid #1B2B3A;border-radius:38px;overflow:hidden;box-shadow:0 30px 60px rgba(16,29,53,.22);background:#fff}
+.phone img{width:100%;height:auto}
+.shot{border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 22px 50px rgba(16,29,53,.14);background:#fff}
+.shot img{width:100%;height:auto}
+.caption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+.small{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:18px}
+
+/* point rows (understand, emergency) */
+.points{display:grid;gap:20px;margin-top:26px}
+.point{display:flex;gap:16px;align-items:flex-start}
+.point .ic{width:34px;height:34px;color:var(--blue);margin-top:2px}
+.point .pt{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.point .pb{font-size:14.5px;color:var(--body);line-height:1.65}
+
+/* Insina AI */
+.ai-box{margin-top:64px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px}
+.ai-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.asks{display:grid;gap:12px}
+.ask{background:var(--tint);border:1px solid var(--tint-border);border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:15px;color:var(--navy);line-height:1.5}
+.ask-label{font-family:var(--mono);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;padding-top:30px;border-top:1px solid var(--border)}
+.dodont h3{font-size:16px;font-weight:700;color:var(--navy)}
+.nots{list-style:none;margin-top:14px;display:grid;gap:10px}
+.nots li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--body);line-height:1.55}
+.nots li::before{content:"";flex-shrink:0;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#FBEAE8 url("/assets/cross.svg") center/20px no-repeat}
+
+/* disability */
+.ssa-shot{display:block;max-width:400px;margin:0 auto;transform:rotate(-1.2deg);box-shadow:0 26px 60px rgba(16,29,53,.14)}
+.ssa-shot img{width:100%;height:auto;border-radius:4px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px auto 0;max-width:880px;text-align:left}
+.plan{background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px}
+.plan.ai{border:2px solid var(--blue)}
+.plan .pn{font-size:18px;font-weight:700;color:var(--navy)}
+.plan .pp{font-family:var(--serif);font-size:30px;color:var(--blue);margin-top:6px}
+.plan .ticks li{font-size:15px}
+
+/* FAQ */
+.faq-list{max-width:860px;margin:32px auto 0}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-top:12px}
+.faq summary{font-weight:600;cursor:pointer;font-size:16px;color:var(--navy)}
+.faq details p{font-size:15px;color:var(--body);line-height:1.7;margin-top:10px}
+.faq details a{color:var(--blue);text-decoration:underline}
+
+/* final call to action */
+.final{background:#14243A;color:#fff;padding:96px 0}
+.final .h3{color:#fff;font-size:42px}
+.final .final-sub{font-family:var(--serif);font-style:italic;font-size:26px;color:#8EC3F0;margin-top:6px}
+.final p.lead{color:#C9D7E8}
+.final .mission{font-family:var(--mono);letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#8EC3F0;margin-top:26px}
+.final .btn-o{background:transparent;color:#fff;border-color:#8EC3F0}
+.final .btn-o:hover{background:rgba(255,255,255,.08)}
+
+/* footer */
+.foot{background:var(--footer);padding:56px 0 40px;color:#c7d4e6}
+.foot-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:36px;align-items:start}
+.foot-logo{height:58px;width:auto}
+.foot-tag{font-family:var(--mono);font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#8EC3F0;margin-top:18px}
+.foot-links{display:flex;flex-direction:column;gap:10px}
+.foot-links a{font-size:14px;color:#a9bbd3}
+.foot-links a:hover{color:#fff}
+.foot-legal{font-size:12.5px;color:#8396b3;line-height:1.7;max-width:860px;margin-top:36px}
+.foot-bottom{border-top:1px solid #1c2c46;margin-top:26px;padding-top:20px}
+.foot-bottom span{font-size:12.5px;color:#8396b3}
+
+/* shown only on a device that already holds a record (landing.js adds .has-vault; presence only) */
+.vault-banner{display:none;position:fixed;top:112px;left:0;right:0;z-index:49;background:#fff;border-bottom:1px solid var(--border)}
+.has-vault .vault-banner{display:block}
+.vault-banner .container{height:40px;display:flex;align-items:center;gap:10px}
+.vault-dot{width:7px;height:7px;border-radius:50%;background:var(--success);flex-shrink:0}
+.vault-banner span{font-size:13px;color:var(--navy)}
+.vault-banner a{margin-left:auto;font-weight:600;font-size:13px;color:var(--blue)}
+.has-vault .hero .container{padding-top:208px}
+@media (max-width:620px){.vault-banner{top:92px}.has-vault .hero .container{padding-top:168px}}
+
+
+/* motion + responsive */
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{transition:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .btn-p:hover,.rep-card:hover{transform:none}
+}
+@media (max-width:1180px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-shot{max-width:600px;margin:0 auto}
+}
+@media (max-width:1060px){
+  .navlinks{display:none}
+  .mnav{display:block}
+  .head-actions{margin-left:auto}
+}
+@media (max-width:920px){
+  .h1{font-size:40px}
+  .h3{font-size:31px}
+  .two-col,.two-col.wide-media,.ai-head{grid-template-columns:1fr;gap:44px}
+  .grid-3,.steps,.rep-grid,.grid-4{grid-template-columns:1fr 1fr}
+  .grid-5{grid-template-columns:1fr 1fr}
+  .grid-5 .card:last-child{grid-column:1 / -1}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .story{grid-template-columns:1fr;gap:24px}
+  .founder-photo img{width:150px;height:150px}
+}
+@media (max-width:700px){
+  .journey{grid-template-columns:1fr;gap:10px}
+  .jarrow{justify-self:center;transform:rotate(90deg)}
+  .jresult{flex-direction:column;align-items:flex-start;gap:12px;padding:22px 20px}
+  .head-actions{display:none}
+  .grid-3,.steps,.rep-grid,.grid-4,.grid-5,.plans,.dodont,.ticks.cols{grid-template-columns:1fr}
+  .grid-5 .card:last-child{grid-column:auto}
+  .ai-box{padding:26px 20px}
+  .ssa-shot{transform:none}
+}
+@media (max-width:620px){
+  .container{padding:0 16px}
+  .site-head .container{padding:0 16px;height:92px}
+  .brand img.brand-lockup{height:68px}
+  .hero .container{padding-top:128px}
+  .h1{font-size:36px}
+  .h3{font-size:28px}
+  .final .h3{font-size:32px}
+  .sec{padding:64px 0}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-<div class="card">
-  <div class="logo">Insina Health</div>
-  <div class="sub">Demo Environment</div>
-  <div class="spinner"></div>
-  <div class="msg">Loading the demo…</div>
-  <div class="pin">Demo PIN: <strong>1234</strong></div>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.2c0 4.3-2.9 8-7 9.6-4.1-1.6-7-5.3-7-9.6V5.6L12 3z"/><path d="M9 12l2.1 2.1L15.4 9.8"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 4.5a2.8 2.8 0 00-2.8 2.8c-1.6.3-2.7 1.6-2.7 3.2 0 1 .4 1.9 1.1 2.5-.3.5-.5 1-.5 1.6a3 3 0 003 3c.4 1.2 1.5 2 2.9 2 .4 0 .7 0 1-.2V4.7c-.3-.1-.6-.2-1-.2z"/><path d="M14.5 4.5a2.8 2.8 0 012.8 2.8c1.6.3 2.7 1.6 2.7 3.2 0 1-.4 1.9-1.1 2.5.3.5.5 1 .5 1.6a3 3 0 01-3 3c-.4 1.2-1.5 2-2.9 2-.4 0-.7 0-1-.2V4.7c.3-.1.6-.2 1-.2z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-2.9 2.9-4.5 5.5-4.5S13.9 16.1 14.5 19"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M15.6 14.7c2.3.2 4.1 1.7 4.7 4.1"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5v10a1.5 1.5 0 001.5 1.5h14a1.5 1.5 0 001.5-1.5v-8a1.5 1.5 0 00-1.5-1.5h-7.2l-1.8-2H5a1.5 1.5 0 00-1.5 1.5z"/><path d="M12 11v5M9.5 13.5h5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 4v15.5h16"/><path d="M6.5 14.5l4-4 2.8 2.8 5.2-5.6"/><path d="M15.5 7.5h3.2v3.2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/><path d="M12 14.2v1.8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 100-8 5.5 5.5 0 00-10.6 1.6A3.5 3.5 0 007 18z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.4"/><path d="M4.8 19.5c1-3.5 3.9-5.3 7.2-5.3s6.2 1.8 7.2 5.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.3 2.3 4.7-4.9"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 7.5l7 4.5-7 4.5v-9z"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 14.5V4.5"/><path d="M8.5 8L12 4.5 15.5 8"/><path d="M4.5 13.5v4a1.5 1.5 0 001.5 1.5h12a1.5 1.5 0 001.5-1.5v-4"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="3.2" y="8.6" width="17.6" height="6.8" rx="3.4" transform="rotate(-40 12 12)"/><path d="M9.6 9.1l5.3 5.8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0112 7a4.2 4.2 0 017.5 2.5c0 5.4-7.5 10-7.5 10z"/><path d="M7.5 12h2.3l1.3-2.3 1.9 4.3 1.2-2h2.3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 17.6h2"/></symbol>
+  <symbol id="i-changes" viewBox="0 0 24 24"><path d="M5 8h11l-3-3M19 16H8l3 3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7 10h5M7 13.5h3.5"/><rect x="14" y="9.5" width="3.5" height="4.5" rx=".6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5V20M20 14v1.5"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M6.6 4.5h2.7l1.4 3.6-1.8 1.2a9.8 9.8 0 005 5l1.2-1.8 3.6 1.4v2.7a1.9 1.9 0 01-2 1.9A14.8 14.8 0 014.7 6.5a1.9 1.9 0 011.9-2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.8C10.2 5.4 7.6 4.7 4 4.7v13.2c3.6 0 6.2.7 8 2.1 1.8-1.4 4.4-2.1 8-2.1V4.7c-3.6 0-6.2.7-8 2.1z"/><path d="M12 6.8V20"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M2 7.5h3v8H2"/><path d="M22 7.5h-3v8h3"/><path d="M5 9l3.2-2.2h3.6l-3 3a1.2 1.2 0 001.7 1.7l2.2-1.9 6.3 4.9"/><path d="M19 9l-3.3-2.2h-2.4"/><path d="M5 15.5h1.6l1.7 1.6a1.1 1.1 0 001.6-1.5"/><path d="M9.6 17.3l.8.8a1.1 1.1 0 001.6-1.5"/><path d="M12 18.6l.5.4a1.1 1.1 0 001.6-1.5"/><path d="M14.6 19.1a1.1 1.1 0 001.5-1.6l2.9-2"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4.8H7a1.5 1.5 0 00-1.5 1.5v13.2A1.5 1.5 0 007 21h10a1.5 1.5 0 001.5-1.5V6.3A1.5 1.5 0 0017 4.8h-2"/><rect x="9" y="3" width="6" height="3.4" rx="1"/><path d="M9 11h6M9 14.5h6M9 18h3.5"/></symbol>
+</svg>
+
+
+<header class="site-head">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Insina Health home">
+      <img class="brand-lockup" src="/assets/logo.png" alt="Insina Health" />
+    </a>
+    <nav class="navlinks" aria-label="Primary">
+      <a class="navlink" href="#features">Features</a>
+      <a class="navlink" href="#how">How It Works</a>
+      <a class="navlink" href="#who">Who It's For</a>
+      <a class="navlink" href="#privacy">Privacy</a>
+      <a class="navlink" href="#story">Our Story</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn-o sm js-demo" href="https://demo.insinahealth.com/">Explore the Demo</a>
+      <a class="btn-p sm" href="mailto:hello@insinahealth.com?subject=Waitlist">Join the Waitlist</a>
+    </div>
+    <details class="mnav">
+      <summary aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg>Menu</summary>
+      <nav class="mnav-panel" aria-label="Menu">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#who">Who It's For</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#story">Our Story</a>
+        <a href="#faq">Questions</a>
+        <a class="js-demo" href="https://demo.insinahealth.com/">Explore the Demo</a>
+        <a class="mnav-cta" href="mailto:hello@insinahealth.com?subject=Waitlist">Join the Waitlist</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="vault-banner">
+  <div class="container">
+    <span class="vault-dot"></span>
+    <span>Your record is on this device.</span>
+    <a href="/app/">Open my record →</a>
+  </div>
 </div>
 
-<div class="chooser" aria-live="polite">
-  <div class="logo">Insina Health</div>
-  <h1>Choose a demo</h1>
-  <p class="lead">Every record here is fictional. What you enter stays in this browser, on the demo site.</p>
-  <p class="status"></p>
-  <a class="opt" data-demo="post" href="?demo=post">
-    <span class="t">After transplant <span class="go">Open</span></span>
-    <span class="d">Alex Rivera, two years after a liver transplant: medicines, lab trends, visits, reports and the phone companion.</span>
-  </a>
-  <a class="opt" data-demo="pre" href="?demo=pre">
-    <span class="t">Before transplant <span class="go">Open</span></span>
-    <span class="d">Dana Morales, on the liver transplant waiting list with MASH cirrhosis: fluid build-up, medicines, rising MELD and a full care team.</span>
-  </a>
-  <a class="opt" data-demo="start" href="?demo=start">
-    <span class="t">Getting started <span class="go">Open</span></span>
-    <span class="d">Set up a new record the way a new user would. Use made-up details.</span>
-  </a>
-  <p class="note">AI features are off in the demo. Demo PIN for the patient demos: <strong>1234</strong>. <a href="?startover=1">Start over</a> clears the demo you have loaded.</p>
-</div>
+<main>
 
-<script>
-// ── Demo PIN hash (SHA-256 of "1234" + app salt) ─────────────────────────────
-const DEMO_PIN_HASH = "fc72e05e2a2c820e5cd0aa1c610ebb093bd5e1f86dc3b485d30d17dc45efccbf";
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-head">
+      <p class="hero-frame reveal">Organize. Educate. Prepare.</p>
+      <h1 class="h1 reveal"><span class="h1-line">Your medical care is complicated.</span> <span class="h1-line">Understanding it shouldn't be.</span></h1>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="hero-body reveal" data-d="120">Insina Health brings your records together, explains them in plain language, and prepares you for what's next in your medical care.</p>
+        <p class="hero-body reveal" data-d="140">Designed for people managing complex medical care, starting with liver disease and transplantation.</p>
+        <div class="hero-ctas reveal" data-d="180">
+          <a class="btn-p" href="mailto:hello@insinahealth.com?subject=Waitlist">Join the Waitlist</a>
+          <a class="btn-o js-demo" href="https://demo.insinahealth.com/">Explore the Demo <svg class="ic"><use href="#i-play"/></svg></a>
+        </div>
+        <p class="cta-note reveal" data-d="200">Explore Insina using a fictional patient's health record.</p>
+        <a class="lived-badge reveal" data-d="240" href="#story"><svg class="ic"><use href="#i-shield-check"/></svg><span><b>Built by a liver transplant recipient from lived experience. Designed from the patient's perspective.</b></span></a>
+      </div>
+      <div class="reveal" data-d="150">
+        <figure class="hero-shot">
+          <picture>
+            <source type="image/avif" srcset="/assets/hero-app.avif 672w, /assets/hero-app-2x.avif 1344w" sizes="(max-width: 1180px) min(600px, calc(100vw - 56px)), 600px" />
+            <source type="image/webp" srcset="/assets/hero-app.webp 672w, /assets/hero-app-2x.webp 1344w" sizes="(max-width: 1180px) min(600px, calc(100vw - 56px)), 600px" />
+            <img src="/assets/hero-app.png" width="672" height="448" fetchpriority="high" decoding="async" alt="The Insina Health record open on a laptop and the mobile companion on a phone, showing vital signs, care-team contacts, and flagged lab results." />
+          </picture>
+          <figcaption>Fictional patient data.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
 
-// ── Demo dataset version ─────────────────────────────────────────────────────
-// Each patient demo's record file carries its own version. A returning visitor
-// whose stored version differs gets a FULL demo reset instead of a plain
-// overwrite.
-//
-// Why a reset is needed at all, given the seeder already rewrites every DEMO
-// key on each visit: using the demo creates keys that are NOT in DEMO, and a
-// plain overwrite never clears them. Deleting an appointment writes a
-// tombstone to mi_record_tombstones / mi_appt_tombstones (v1.44.0 deletion
-// memory, working exactly as designed); the next visit rewrites
-// mi_appointments fresh, but the surviving tombstone filters that record back
-// out — permanently, on that device. mi_lab_name_map (Group Tests),
-// mi_dismissed_alerts, the RIE audit and the insina_ai_* chat family drift the
-// same way. So the demo degrades the more it is used, and the person most
-// exposed is whoever demos it repeatedly on one laptop.
-//
-// Deliberately NOT tied to package.json's version: that would force a reset on
-// every unrelated release, including mid-demo. This changes only when the
-// dataset does.
-// Alex's dataset lives in demo-record.json (one copy, shared with the app's
-// pilot-invite path, DEC-081). Loaded below before any write.
-const DEMO_RECORD_URL = "./demo-record.json";
-const DEMO_VERSION_KEY = "mi_demo_dataset_version";
+<!-- Safety notice -->
+<section class="disc" aria-label="Safety notice">
+  <div class="container">
+    <div class="disc-box">
+      <svg class="ic"><use href="#i-info"/></svg>
+      <p><strong>Insina Health is an informational tool, not a medical device. It does not diagnose or treat medical conditions.</strong><br />Predefined rules, not AI, flag results and readings that cross set limits. Insina AI organizes, explains, and prepares you for what's next in your medical care. It does not decide medical urgency or recommend medical actions.</p>
+    </div>
+  </div>
+</section>
 
-// ── DEC-171: three demos behind a chooser ────────────────────────────────────
-// The page opens a chooser. ?demo=post|pre|start loads one; ?startover=1
-// clears the loaded demo; ?next=companion is carried through so a phone
-// visitor lands back on the phone.
-// insina_demo_persona names the loaded demo. It is an insina_ key on purpose:
-// the vault encrypts every mi_ key, so after a Getting started visitor sets a
-// password an mi_ marker would be unreadable here. A device seeded before the
-// chooser carries only mi_is_demo, which means Alex.
-const DEMO_HOST = "demo.insinahealth.com";
-const PERSONA_KEY = "insina_demo_persona";
-const PERSONAS = { post: { record: DEMO_RECORD_URL }, pre: { record: "./demo-record-pretransplant.json" }, start: { record: null } };
-const CLEAR_CONFIRM = "This clears the record you made in the Getting started demo. " +
-  "It was only in this browser, on the demo site. Continue?";
+<!-- Founder story: Greg's text, as written -->
+<section class="sec tintband" id="story">
+  <div class="container">
+    <div class="story reveal">
+      <figure class="founder-photo">
+        <picture>
+          <source type="image/webp" srcset="/assets/founder-320.webp 320w, /assets/founder-640.webp 640w" sizes="200px" />
+          <img src="/assets/founder-320.jpg" srcset="/assets/founder-320.jpg 320w, /assets/founder-640.jpg 640w" sizes="200px" width="200" height="200" loading="lazy" alt="Greg Butler, founder of Insina Health" />
+        </picture>
+      </figure>
+      <div>
+        <p class="eyebrow">Why Insina exists</p>
+        <h2 class="h3">I didn't start out with an idea to build a health app.</h2>
+        <p class="story-lead">I started out with a problem that I needed solved.</p>
+        <p>On December 17, 2024, I had a liver transplant.  My son was my living donor.  I'm very proud of that.</p>
+        <p>As I began my liver disease and transplant journey, I realized just how fragmented my health records were, especially after my transplant.  There were multiple specialists, constant lab reports, and so many medications, not to mention all of the questions that I had.</p>
+        <p><b>And my caregiver and I were the ones managing it all.</b></p>
+        <p>No single place had all of my information.  When I saw doctors other than my liver and transplant doctors, I would have to tell them my entire medical history and all of my medication and the dosages.  And I would always forget something.</p>
+        <p>Also, I had so many questions. I tried search engines and AI to help me understand things, but they didn't look at all I had going on, so I'd get generic information (sometimes I'd even get information that was different from what my doctor told me) or I'd have to type my issues over and over.</p>  <p>It was all too much, so I built the tool I needed.</p>
+        <p>Insina Health is that tool, and I use it almost every day.</p>
+        <p>I came to realize that what began as a solution to my own problem became an opportunity to help others facing the challenges of liver disease, transplantation, and complex medical care.</p>
+        <p class="sig">Greg Butler<span>Founder, Insina Health</span></p>
+      </div>
+    </div>
+  </div>
+</section>
 
-const params = new URLSearchParams(location.search);
-const goCompanion = params.get("next") === "companion";
+<!-- The problem -->
+<section class="sec">
+  <div class="container center">
+    <div class="reveal">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2 class="h3">Managing your health shouldn't feel like a full-time job.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><svg class="ic"><use href="#i-folder"/></svg><h3 class="dt">Scattered medical records</h3><p class="db">Your medical information is spread across different doctors, hospitals, labs, and patient portals, making it difficult to see the whole picture.</p></div>
+      <div class="card reveal" data-d="80"><svg class="ic"><use href="#i-trend"/></svg><h3 class="dt">Results without context</h3><p class="db">You receive lab results and medical reports, but understanding what they mean or how they've changed isn't always easy.</p></div>
+      <div class="card reveal" data-d="160"><svg class="ic"><use href="#i-users"/></svg><h3 class="dt">Limited time with your doctor</h3><p class="db">Appointments go by quickly, and you often forget important questions, or they come to mind after you've already left.</p></div>
+    </div>
+  </div>
+</section>
 
-function $(sel) { return document.querySelector(sel); }
+<!-- Nine benefits -->
+<section class="sec tintband" id="features">
+  <div class="container center">
+    <div class="reveal">
+      <p class="eyebrow">What Insina does for you</p>
+      <h2 class="h3">Your health. Easier to manage.</h2>
+      <p class="lead">Bring your health information together, understand it better, and feel more prepared for your care.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><svg class="ic"><use href="#i-folder"/></svg><h3 class="dt">Organize your health records</h3><p class="db">Bring your lab results, medications, conditions, appointments, procedures, vaccinations, and documents together in one place.</p></div>
+      <div class="card reveal" data-d="80"><svg class="ic"><use href="#i-brain"/></svg><h3 class="dt">Understand your health information</h3><p class="db">See lab trends, the ranges that apply to you, and plain-language explanations of medical terms and abbreviations.</p></div>
+      <div class="card reveal" data-d="160"><svg class="ic"><use href="#i-check"/></svg><h3 class="dt">Prepare for what's next</h3><p class="db">Bring your questions, notes, and useful health summaries to your next appointment, procedure, test, or other healthcare visit.</p></div>
+      <div class="card reveal"><svg class="ic"><use href="#i-changes"/></svg><h3 class="dt">Know what's changed</h3><p class="db">Review changes to your medications, tests, procedures, and other health information since your last visit with a healthcare provider.</p></div>
+      <div class="card reveal" data-d="80"><svg class="ic"><use href="#i-pill"/></svg><h3 class="dt">Manage your medications</h3><p class="db">Keep track of medication changes, doses, schedules, the days each one is taken, and upcoming refills.</p></div>
+      <div class="card reveal" data-d="160"><svg class="ic"><use href="#i-heart"/></svg><h3 class="dt">Track your health</h3><p class="db">Record symptoms, vital signs, and diary entries between visits, so you remember what you want to discuss with your care team.</p></div>
+      <div class="card reveal"><svg class="ic"><use href="#i-shield-check"/></svg><h3 class="dt">Be prepared for emergencies</h3><p class="db">Keep your conditions, medications, allergies, and emergency contacts ready when you need them most.</p></div>
+      <div class="card reveal" data-d="80"><svg class="ic"><use href="#i-phone"/></svg><h3 class="dt">Take your health information with you</h3><p class="db">Use the Insina mobile companion for everyday health tasks and important information when you're away from your computer.</p></div>
+      <div class="card reveal" data-d="160"><svg class="ic"><use href="#i-lock"/></svg><h3 class="dt">Keep control of your records</h3><p class="db">Your health record is encrypted on your device, with optional sync to your own Google Drive.</p></div>
+    </div>
+  </div>
+</section>
 
-// Enumerate first, then delete — removing while iterating by index skips
-// entries. Scoped to the app's own prefixes; nothing else on the origin is
-// touched, and clear() is never used.
-function clearDemoKeys() {
-  const doomed = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (k && (k.startsWith("mi_") || k.startsWith("insina_"))) doomed.push(k);
-  }
-  doomed.forEach(k => localStorage.removeItem(k));
-}
+<!-- How it works -->
+<section class="sec" id="how">
+  <div class="container center">
+    <div class="reveal">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h3">Every doctor. Every portal. One record.</h2>
+      <p class="lead">You don't have to organize your entire medical history to get started. Begin with what you have, and build your record over time.</p>
+    </div>
+    <div class="journey">
+      <div class="card reveal"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><h3 class="jname">Organize</h3><p class="dt">Bring your medical information together.</p><p class="db"><b>Gather:</b> connect to health systems that use Epic, add the health summary files many patient portals let you download, upload PDFs and photos of reports, or enter information yourself.</p><p class="db"><b>Review:</b> imported information waits for your review before it's added, and each item keeps its source and date.</p></div>
+      <span class="jarrow" aria-hidden="true">&rarr;</span>
+      <div class="card reveal" data-d="80"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h3 class="jname">Educate</h3><p class="dt">Understand conditions, medications, tests, and medical terms.</p><p class="db">See how your results have changed over time, compare them with the ranges that apply to you, and read plain-language explanations.</p></div>
+      <span class="jarrow" aria-hidden="true">&rarr;</span>
+      <div class="card reveal" data-d="160"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg><h3 class="jname">Prepare</h3><p class="dt">Get ready for what's next in your medical care.</p><p class="db">Create reports, organize your questions, and get ready for appointments, procedures, tests, emergencies, and paperwork.</p></div>
+    </div>
+    <div class="jdown" aria-hidden="true">&darr;</div>
+    <div class="jresult reveal" data-d="240"><span class="jicon"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></span><div><p class="eyebrow">Where it leads</p><h3 class="jname">Participate</h3><p class="jtext">Become a more informed and confident partner in your healthcare.</p></div></div>
+  </div>
+</section>
 
-function refuse() {
-  $(".spinner").style.display = "none";
-  $(".msg").innerHTML =
-    "You already have a record on this device.<br/>The demo won't load, so your data is untouched.";
-  $(".pin").innerHTML = '<a href="../" style="color:#155A92">Open my record →</a>';
-}
+<!-- Reports: prepare for what's next -->
+<section class="sec tintband" id="reports">
+  <div class="container center">
+    <div class="reveal">
+      <p class="eyebrow">Prepare for what's next</p>
+      <h2 class="h3">The information you need, ready when you need it.</h2>
+      <p class="lead">Whether you're meeting a new specialist, preparing for a procedure, visiting your regular doctor, or completing important paperwork, Insina helps you organize the information you need. Create reports from your health record, review them, and print them or save them as PDFs.</p>
+    </div>
+    <div class="rep-grid" style="text-align:left">
+      <a class="rep-card reveal" href="/assets/reports/patient-profile.pdf" target="_blank" rel="noopener">
+        <img src="/assets/reports/patient-profile.webp" srcset="/assets/reports/patient-profile.webp 480w, /assets/reports/patient-profile@2x.webp 960w" sizes="(max-width:700px) 90vw, 340px" width="480" height="621" loading="lazy" alt="First page of a sample Patient Profile from a fictional patient's record" />
+        <span class="rep-t">Patient Profile</span>
+        <span class="rep-d">A summary of your medical history, including conditions, medications, allergies, recent lab results, and care-team information.</span>
+        <span class="rep-link">View sample (PDF) →</span>
+      </a>
+      <a class="rep-card reveal" data-d="80" href="/assets/reports/appointment-prep.pdf" target="_blank" rel="noopener">
+        <img src="/assets/reports/appointment-prep.webp" srcset="/assets/reports/appointment-prep.webp 480w, /assets/reports/appointment-prep@2x.webp 960w" sizes="(max-width:700px) 90vw, 340px" width="480" height="621" loading="lazy" alt="First page of a sample Appointment Prep report from a fictional patient's record" />
+        <span class="rep-t">Appointment Prep</span>
+        <span class="rep-d">Your relevant health information, notes, and questions, organized for the healthcare provider you're about to see.</span>
+        <span class="rep-link">View sample (PDF) →</span>
+      </a>
+      <a class="rep-card reveal" data-d="160" href="/assets/reports/whats-changed.pdf" target="_blank" rel="noopener">
+        <img src="/assets/reports/whats-changed.webp" srcset="/assets/reports/whats-changed.webp 480w, /assets/reports/whats-changed@2x.webp 960w" sizes="(max-width:700px) 90vw, 340px" width="480" height="621" loading="lazy" alt="Sample What's Changed report from a fictional patient's record" />
+        <span class="rep-t">What's Changed</span>
+        <span class="rep-d">Changes to your health information since your last visit with a healthcare provider you choose.</span>
+        <span class="rep-link">View sample (PDF) →</span>
+      </a>
+      <a class="rep-card reveal" href="/assets/reports/emergency-card.pdf" target="_blank" rel="noopener">
+        <img src="/assets/reports/emergency-card.webp" srcset="/assets/reports/emergency-card.webp 480w, /assets/reports/emergency-card@2x.webp 960w" sizes="(max-width:700px) 90vw, 340px" width="480" height="621" loading="lazy" alt="First page of a sample Emergency Card from a fictional patient's record" />
+        <span class="rep-t">Emergency Card</span>
+        <span class="rep-d">Your conditions, medications, allergies, emergency contacts, and care-team information, ready for an emergency.</span>
+        <span class="rep-link">View sample (PDF) →</span>
+      </a>
+      <a class="rep-card reveal" data-d="80" href="/assets/reports/medication-list.pdf" target="_blank" rel="noopener">
+        <img src="/assets/reports/medication-list.webp" srcset="/assets/reports/medication-list.webp 480w, /assets/reports/medication-list@2x.webp 960w" sizes="(max-width:700px) 90vw, 340px" width="480" height="621" loading="lazy" alt="First page of a sample Medication List from a fictional patient's record" />
+        <span class="rep-t">Medication List</span>
+        <span class="rep-d">An organized list of your medications, with doses, schedules, and refill information.</span>
+        <span class="rep-link">View sample (PDF) →</span>
+      </a>
+      <a class="rep-card reveal" data-d="160" href="/assets/reports/lab-report.pdf" target="_blank" rel="noopener">
+        <img src="/assets/reports/lab-report.webp" srcset="/assets/reports/lab-report.webp 480w, /assets/reports/lab-report@2x.webp 960w" sizes="(max-width:700px) 90vw, 340px" width="480" height="621" loading="lazy" alt="First page of a sample Lab Report from a fictional patient's record" />
+        <span class="rep-t">Lab Report</span>
+        <span class="rep-d">Your latest lab results, shown with the ranges that apply to you.</span>
+        <span class="rep-link">View sample (PDF) →</span>
+      </a>
+    </div>
+    <p class="note">All samples contain fictional patient information.</p>
+  </div>
+</section>
 
-function showChooser(current, status) {
-  const card = $(".card"); if (card) card.style.display = "none";
-  const chooser = $(".chooser"); if (chooser && chooser.classList) chooser.classList.add("shown");
-  const st = $(".status"); if (st) st.textContent = status || "";
-  const opts = document.querySelectorAll ? document.querySelectorAll("a.opt[data-demo]") : [];
-  opts.forEach(a => {
-    const d = a.getAttribute("data-demo");
-    a.setAttribute("href", "?demo=" + d + (goCompanion ? "&next=companion" : ""));
-    if (d === current) {
-      a.classList.add("is-current");
-      const g = a.querySelector(".go"); if (g) g.textContent = "Continue";
-    }
-  });
-}
+<!-- Mobile companion -->
+<section class="sec">
+  <div class="container">
+    <div class="two-col">
+      <div class="reveal">
+        <p class="eyebrow">The Insina mobile companion</p>
+        <h2 class="h3">Your health doesn't stop when you leave home.</h2>
+        <p class="lead left">Manage your complete health record from your computer, and take what you need for everyday life with you on your phone.</p>
+        <ul class="ticks cols">
+          <li>See your medication schedule.</li>
+          <li>Get medication reminders.</li>
+          <li>Record doses taken or missed.</li>
+          <li>Keep track of upcoming appointments.</li>
+          <li>Record symptoms and vital signs.</li>
+          <li>Add entries to your health diary.</li>
+          <li>Call your care team in one tap.</li>
+          <li>Open your emergency information.</li>
+        </ul>
+        <p class="small">No app store download is needed. Open the mobile companion in your phone's browser, and add it to your home screen.</p>
+      </div>
+      <div class="reveal" data-d="120">
+        <div class="phone">
+          <img src="/assets/shots/phone-meds.webp" srcset="/assets/shots/phone-meds.webp 300w, /assets/shots/phone-meds@2x.webp 600w" sizes="280px" width="300" height="649" loading="lazy" alt="The mobile companion's Meds screen, showing the morning medications and a button to confirm they were taken" />
+        </div>
+        <p class="caption">The mobile companion, with a fictional patient's medications.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-function go() {
-  // Where to hand off to. The companion lives on the same origin and shares
-  // this storage, but it is NOT reachable without seeding first — nothing
-  // links to it, so a visitor arriving at /companion/ directly would have an
-  // empty record and be asked to create a password. The demo build injects a
-  // guard there that bounces here with ?next=companion; honour it so they
-  // land back on the phone UI rather than the web app.
-  // Relative redirect: from /app/demo/ (production) → /app/; from /demo/ (dev) → /.
-  setTimeout(() => {
-    if (goCompanion) { window.location.href = "/companion/"; return; }
-    window.location.href = "/app/";
-  }, 1800);
-}
+<!-- Understand + Insina AI -->
+<section class="sec tintband" id="understand">
+  <div class="container">
+    <div class="two-col wide-media">
+      <div class="reveal">
+        <p class="eyebrow">Understand your health</p>
+        <h2 class="h3">Your health information should make sense to you.</h2>
+        <p class="lead left">Medical records are full of unfamiliar terms, numbers, and abbreviations. Insina helps you organize that information and explore it in ways that are easier to understand.</p>
+        <div class="points">
+          <div class="point"><svg class="ic"><use href="#i-trend"/></svg><div><h3 class="pt">See changes over time</h3><p class="pb">View lab results and measurements as trends, not one result at a time.</p></div></div>
+          <div class="point"><svg class="ic"><use href="#i-check"/></svg><div><h3 class="pt">See the ranges that apply to you</h3><p class="pb">See the lab's reference range beside a range your doctor has set for you, when you've recorded one.</p></div></div>
+          <div class="point"><svg class="ic"><use href="#i-doc"/></svg><div><h3 class="pt">Understand medical terms</h3><p class="pb">Tap a medical abbreviation to see what it means, and read plain-language descriptions of your tests.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal" data-d="120">
+        <div class="shot">
+          <img src="/assets/shots/lab-ranges.webp" srcset="/assets/shots/lab-ranges.webp 720w, /assets/shots/lab-ranges@2x.webp 1440w" sizes="(max-width:920px) 90vw, 560px" width="720" height="323" loading="lazy" alt="A tacrolimus result of 4.8 shown against the lab's range of 5 to 15 and the doctor's range of 3 to 6" />
+        </div>
+        <p class="caption">One result, two ranges: the lab's, and the one the doctor set. Fictional patient data.</p>
+      </div>
+    </div>
 
-// ── Write to localStorage and redirect ───────────────────────────────────────
-window.__demoSeeding = (async function() {
-  try {
-    // ── Data-loss guard (hardened) ───────────────────────────────────────────
-    // The demo NEVER clears storage and NEVER overwrites a real record. It runs
-    // only on an empty device or one that already holds a demo. Any sign of a
-    // real record — an encrypted vault, a non-demo PIN, or real health data —
-    // and the demo refuses outright. This is the fix for the incident where a
-    // cached older demo wiped a live record.
-    // "mi_is_demo" is the unambiguous demo marker — safer than the PIN hash,
-    // which a real user could legitimately share (e.g. a real PIN of 1234).
-    // DEC-171, the one exception: on the demo host itself, the only vault there
-    // can be is one a visitor made in Getting started. That one may be cleared,
-    // and only after the visitor says yes. Anywhere else, a vault is refused.
-    const hasVault = localStorage.getItem("mi_vault") !== null;
-    const isDemoDevice = localStorage.getItem("mi_is_demo") === "1";
-    const HEALTH_KEYS = ["mi_meds_full", "mi_labs", "mi_conditions", "mi_profile_personal", "mi_documents", "mi_records"];
-    const hasHealthData = HEALTH_KEYS.some(k => localStorage.getItem(k) !== null);
-    const current = localStorage.getItem(PERSONA_KEY) || (isDemoDevice ? "post" : null);
-    const onDemoHost = location.hostname === DEMO_HOST;
-    const choice = params.get("demo");
+    <div class="ai-box reveal" id="ai">
+      <div class="ai-head">
+        <div>
+          <p class="eyebrow">Insina AI</p>
+          <h2 class="h3">AI that helps you understand, not make medical decisions.</h2>
+          <p class="lead left">Insina AI is an optional service. It reads the question you ask along with your health record, so its answers fit what's going on with you. It organizes your health information, explains what your records say, and prepares you for what's next in your medical care.</p>
+        </div>
+        <div>
+          <p class="ask-label">Questions you might ask</p>
+          <div class="asks" style="margin-top:12px">
+            <p class="ask">"Can you explain what this report says in plain language?"</p>
+            <p class="ask">"What has changed in my lab results over the past six months?"</p>
+            <p class="ask">"Help me organize questions for my doctor before my next procedure."</p>
+          </div>
+        </div>
+      </div>
+      <div class="dodont">
+        <div>
+          <h3>What Insina AI is designed to do</h3>
+          <ul class="ticks">
+            <li>Explain medical information in plain language.</li>
+            <li>Organize information from your health record.</li>
+            <li>Help you understand changes and trends in your record.</li>
+            <li>Help you prepare questions for your healthcare providers.</li>
+            <li>Help you put together reports and paperwork.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What Insina AI does not do</h3>
+          <ul class="nots">
+            <li>Diagnose medical conditions.</li>
+            <li>Recommend or change treatments.</li>
+            <li>Decide medical urgency.</li>
+            <li>Tell you what medical action to take.</li>
+            <li>Replace the judgment of your healthcare providers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    // A visitor's own Getting started record: clear only on the demo host, after a yes.
-    const mayClearVault = () => onDemoHost && current === "start" && window.confirm(CLEAR_CONFIRM);
+<!-- Liver disease, transplantation, and who it's for -->
+<section class="sec" id="who">
+  <div class="container">
+    <div class="two-col">
+      <div class="reveal">
+        <p class="eyebrow">Designed for complex care</p>
+        <h2 class="h3">Built with the realities of liver disease and transplantation in mind.</h2>
+        <p class="lead left">Living with liver disease or a transplant can mean frequent lab tests, changing medications, many specialists, and a long medical history. Insina began with these challenges and is designed to help you manage the information that comes with them.</p>
+      </div>
+      <div class="reveal" data-d="120">
+        <ul class="ticks">
+          <li>Organize liver-related lab results and medical history.</li>
+          <li>Track medication changes and anti-rejection medication schedules.</li>
+          <li>See drug levels against the range your transplant team sets.</li>
+          <li>Prepare for hepatology and transplant-team visits.</li>
+          <li>Keep your transplant team's 24-hour line first on your call list.</li>
+          <li>Lead your Emergency Card with your transplant and anti-rejection medications.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-5">
+      <div class="card noicon reveal"><h3 class="dt">Living with liver disease</h3><p class="db">Organize your medical history, track lab results, and prepare for ongoing care.</p></div>
+      <div class="card noicon reveal" data-d="60"><h3 class="dt">Preparing for a transplant</h3><p class="db">Keep evaluations, appointments, lab results, and transplant information organized.</p></div>
+      <div class="card noicon reveal" data-d="120"><h3 class="dt">Life after a transplant</h3><p class="db">Track medications, drug levels, lab results, and follow-up care across many providers.</p></div>
+      <div class="card noicon reveal" data-d="180"><h3 class="dt">Managing complex conditions</h3><p class="db">Bring together information from different specialists, facilities, and patient portals.</p></div>
+      <div class="card noicon reveal" data-d="240"><h3 class="dt">Supporting a loved one</h3><p class="db">Keep a separate record for each person you help, on the same device, with their permission.</p></div>
+    </div>
+  </div>
+</section>
 
-    if (params.has("startover")) {
-      if (hasVault) {
-        if (!onDemoHost || current !== "start") { refuse(); return; }
-        if (!window.confirm(CLEAR_CONFIRM)) { showChooser(current); return; }
-      } else if (hasHealthData && !isDemoDevice) { refuse(); return; }
-      clearDemoKeys();
-      showChooser(null, "The demo was cleared. Choose one to start.");
-      return;
-    }
+<!-- Emergency preparation -->
+<section class="sec tintband" id="emergency">
+  <div class="container">
+    <div class="two-col">
+      <div class="reveal">
+        <p class="eyebrow">Emergency preparation</p>
+        <h2 class="h3">Important information, when it matters most.</h2>
+        <p class="lead left">In an emergency, you may not have the time or ability to explain your medical history. Insina helps you prepare that information in advance.</p>
+        <p class="small">Insina is not an emergency response or monitoring service. If you are having a medical emergency, call 911 or your local emergency number.</p>
+      </div>
+      <div class="reveal" data-d="120">
+        <div class="points" style="margin-top:0">
+          <div class="point"><svg class="ic"><use href="#i-doc"/></svg><div><h3 class="pt">Emergency Card</h3><p class="pb">A printable summary of your conditions, medications, allergies, emergency contacts, and care team.</p></div></div>
+          <div class="point"><svg class="ic"><use href="#i-qr"/></svg><div><h3 class="pt">Wallet card and QR code</h3><p class="pb">Carry key information on a wallet card or sticker. Its QR code holds the details itself, so scanning it shows them without Insina keeping a copy.</p></div></div>
+          <div class="point"><svg class="ic"><use href="#i-phone"/></svg><div><h3 class="pt">Emergency information on your phone</h3><p class="pb">Open your emergency information in the mobile companion, and get step-by-step help setting up your phone's own Medical ID.</p></div></div>
+          <div class="point"><svg class="ic"><use href="#i-call"/></svg><div><h3 class="pt">The right people, one tap away</h3><p class="pb">Call 911, 988, or your care team, and get directions to the nearest emergency room.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    if (!choice || !PERSONAS[choice]) { showChooser(current); return; }
+<!-- Disability and Medicare -->
+<section class="sec" id="disability">
+  <div class="container">
+    <div class="two-col">
+      <div class="reveal">
+        <p class="eyebrow">Disability and Medicare</p>
+        <h2 class="h3">Navigate the paperwork with greater confidence.</h2>
+        <p class="lead left">Managing your health is hard enough without applying for disability benefits or preparing for Medicare. Insina helps you organize the information you need for these important steps.</p>
+        <ul class="ticks">
+          <li><span><b>Social Security disability.</b> Work through guided questions for the Function Report, the Third-Party Function Report, and the Work History Report. Each question explains what it's asking and shows an illustrative example. The examples show what to include. Your answers should describe your own life.</span></li>
+          <li><span><b>Your experience, clearly written.</b> Insina doesn't answer the questions for you. You describe your own daily life, limitations, and work history by typing or talking through each answer. Insina AI can help put what you share into clear sentences, without adding anything you didn't say. You review and confirm every answer.</span></li>
+          <li><span><b>A personalized preparation worksheet</b> and a checklist to help you complete the official forms.</span></li>
+          <li><span><b>Medicare.</b> An enrollment checklist, and help understanding medication coverage, including coverage of anti-rejection medications after a transplant.</span></li>
+        </ul>
+        <p class="small">Insina Health provides informational and organizational help. It is not affiliated with or endorsed by the Social Security Administration or Medicare. It does not decide eligibility, submit applications, provide representation, or guarantee approval of benefits.</p>
+      </div>
+      <div class="reveal" data-d="120">
+        <a class="ssa-shot" href="/assets/reports/disability-function-report.pdf" target="_blank" rel="noopener">
+          <img src="/assets/reports/disability-function-report@2x.webp" width="480" height="621" loading="lazy" alt="First page of a sample Function Report preparation worksheet, filled in with illustrative answers" />
+        </a>
+        <p class="caption">Sample worksheet with illustrative answers. <a href="/assets/reports/disability-function-report.pdf" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">View sample (PDF) →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    if (hasVault) {
-      // Their own Getting started record: keep it and go straight back in.
-      if (choice === "start" && current === "start") { go(); return; }
-      if (!onDemoHost || current !== "start") { refuse(); return; }
-      if (!mayClearVault()) { showChooser(current); return; }
-      clearDemoKeys();
-    } else if (hasHealthData && !isDemoDevice) {
-      refuse();
-      return;
-    }
-    // Reached only on an empty device, a demo device, or (demo host only) one
-    // whose Getting started record the visitor just agreed to clear.
+<!-- Privacy -->
+<section class="sec tintband center" id="privacy">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">Privacy by design</p>
+      <h2 class="h3">Your health information belongs to you.</h2>
+      <p class="lead">Insina Health was designed around a simple principle: you should control your own medical records. Insina keeps no database of patients' health records. Your record stays with you.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card reveal"><svg class="ic"><use href="#i-lock"/></svg><h3 class="dt">Protected on your device</h3><p class="db">Your health record is encrypted on your device and unlocked with your password or recovery key.</p></div>
+      <div class="card reveal" data-d="80"><svg class="ic"><use href="#i-cloud"/></svg><h3 class="dt">Your own Google Drive</h3><p class="db">If you turn on Google Drive sync, an encrypted copy of your record is saved in your own Google Drive and kept up to date. That's how your computer and phone share the same record, and how you can restore it on a new device.</p></div>
+      <div class="card reveal" data-d="160"><svg class="ic"><use href="#i-user"/></svg><h3 class="dt">Privacy-conscious AI</h3><p class="db">When you use Insina AI, the information your request needs is sent to Anthropic's Claude. Names, birth dates, and contact details are removed from text first. Photos and scans are sent as they are, so cross out or leave out personal details before you upload them.</p></div>
+      <div class="card reveal" data-d="240"><svg class="ic"><use href="#i-export"/></svg><h3 class="dt">Your record goes with you</h3><p class="db">Export your health record, disconnect storage, or erase it from your device at any time.</p></div>
+    </div>
+    <p class="lead reveal" style="margin-top:30px">Insina does not sell your information or use it to train AI. <a href="/privacy/" style="color:var(--blue);font-weight:600">Read the Privacy Policy →</a></p>
+  </div>
+</section>
 
-    if (choice === "start") {
-      // Getting started: an empty record every time, then the real first-run screens.
-      clearDemoKeys();
-      localStorage.setItem(PERSONA_KEY, "start");
-      $(".msg").textContent = "Opening a new, empty record…";
-      $(".pin").style.display = "none";
-      go();
-      return;
-    }
+<!-- Pricing -->
+<section class="sec center" id="pricing">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="h3">Start free. Add AI if you need it.</h2>
+      <p class="lead">Your health record and its safety features are free. Insina AI is an optional paid plan.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <p class="pn">Insina Health</p>
+        <p class="pp">Free</p>
+        <ul class="ticks">
+          <li>Your personal health record.</li>
+          <li>Imports from health systems that use Epic and from health summary files.</li>
+          <li>Reports, including the Emergency Card.</li>
+          <li>Medication and health tracking.</li>
+          <li>The mobile companion.</li>
+          <li>Disability preparation worksheets.</li>
+          <li>Safety features, including result flags.</li>
+        </ul>
+      </div>
+      <div class="plan ai reveal" data-d="100">
+        <p class="pn">Insina AI</p>
+        <p class="pp">Optional paid plan</p>
+        <ul class="ticks">
+          <li>Plain-language explanations of your health information.</li>
+          <li>Questions answered with your health record in mind.</li>
+          <li>Help preparing for appointments and procedures.</li>
+          <li>Reading lab reports from PDFs and photos.</li>
+          <li>Help writing clear answers for disability paperwork.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note reveal">Insina AI pricing will be announced before launch.</p>
+  </div>
+</section>
 
-    // ── Version-aware reset ──────────────────────────────────────────────────
-    // Stale dataset, a switch from another demo, or ?reset=1 → clear the
-    // demo's own keys so leftovers from previous visits can't shadow the fresh
-    // data. Anything still on this device is demo data by the guard above, so
-    // there is nothing to preserve.
-    const forcedReset = params.has("reset");
-    const loaded = await (await fetch(PERSONAS[choice].record, { cache: "no-store" })).json();
-    const DEMO = loaded.record;
-    const DEMO_DATASET_VERSION = loaded.version;
-    const staleDataset = localStorage.getItem(DEMO_VERSION_KEY) !== DEMO_DATASET_VERSION;
-    const switching = current !== null && current !== choice;
+<!-- FAQ -->
+<section class="sec tintband faq" id="faq">
+  <div class="container">
+    <h2 class="h3 center">Questions</h2>
+    <div class="faq-list">
+      <details><summary>What does Insina Health cost?</summary><p>Your health record is free. Insina AI is an optional paid plan, and its pricing will be announced before launch.</p></details>
+      <details><summary>Do I need to enter my entire medical history to get started?</summary><p>No. Start with the information you have, and build your health record over time.</p></details>
+      <details><summary>Does Insina replace MyChart or other patient portals?</summary><p>No. Insina works alongside your patient portals. It brings information from your different healthcare providers together in one health record that you control.</p></details>
+      <details><summary>Which medical records can I add?</summary><p>You can connect to health systems that use Epic, import the health summary files many patient portals let you download, and upload PDFs and photos of lab reports. Reading PDFs and photos uses Insina AI. You can also enter information yourself.</p></details>
+      <details><summary>Do I have to use AI?</summary><p>No. AI is optional. You can organize your records, track your health, and create reports without it.</p></details>
+      <details><summary>Can I use Insina if I don't have liver disease?</summary><p>Yes. Insina is designed for people managing complex medical care, starting with liver disease and transplantation. Its record, tracking, and report features are useful for many other health conditions.</p></details>
+      <details><summary>Where is my health record stored?</summary><p>Your health record is encrypted and stored on your device. If you turn on Google Drive sync, an encrypted copy is also saved in your own Google Drive account and kept up to date, so your computer and phone share the same record.</p></details>
+      <details><summary>Do I need a Google account?</summary><p>Only if you want to sync your record to Google Drive or bring appointments in from Google Calendar.</p></details>
+      <details><summary>What happens if I lose my phone or computer?</summary><p>If you sync to Google Drive or keep a backup file, you can restore your record on a new device with your password or recovery key. Without a backup or another copy, a record stored only on the lost device can't be recovered.</p></details>
+      <details><summary>What happens if I forget my password?</summary><p>Your recovery key unlocks your record. Insina never receives your password, your recovery key, or your record, so if you lose both your password and your recovery key, no one can restore access to your record.</p></details>
+      <details><summary>Does Insina AI receive my personal information?</summary><p>When you use Insina AI, the information your request needs is sent to Anthropic's Claude for processing. Names, birth dates, and contact details are removed from text first, using automated matching that isn't perfect. Photos and scans are sent as they are, so cross out or leave out personal details before you upload them. The <a href="/privacy/">Privacy Policy</a> explains the details.</p></details>
+      <details><summary>Is my medical information sold?</summary><p>No. Insina does not sell your information or use it to train AI.</p></details>
+      <details><summary>Is Insina covered by HIPAA?</summary><p>Insina is not a healthcare provider, health plan, or healthcare clearinghouse, and it doesn't act for one, so the HIPAA Privacy Rule generally doesn't apply to the copy of your information you keep in Insina. Other laws do apply, including the Federal Trade Commission Act, the FTC's Health Breach Notification Rule, and state consumer health data laws. The <a href="/privacy/">Privacy Policy</a> and the <a href="/health-data/">Consumer Health Data Notice</a> explain more.</p></details>
+      <details><summary>Can my caregiver use Insina?</summary><p>Yes. You can keep a separate health record for each person you help, on the same device, with their permission.</p></details>
+      <details><summary>How do I share information with my doctor?</summary><p>Create a report from your health record, review it, and print it or save it as a PDF to share. Insina doesn't send anything to your healthcare providers on its own.</p></details>
+      <details><summary>How do I install the mobile companion?</summary><p>No app store is needed. On an iPhone, open the mobile companion in Safari, tap the Share button, and choose Add to Home Screen. On an Android phone, open it in Chrome, open the menu, and choose Install app or Add to Home screen.</p></details>
+    </div>
+  </div>
+</section>
 
-    if (staleDataset || forcedReset || switching) {
-      // Defence in depth. A vault is gone by now unless the guard above was
-      // changed, in which case we refuse rather than delete. This file has
-      // wiped a live record once (2026-07-19); it does not get a second chance.
-      if (localStorage.getItem("mi_vault") !== null) {
-        throw new Error("refusing to reset: a vault is present");
-      }
-      clearDemoKeys();
-      $(".msg").textContent = "Refreshing demo data…";
-    }
+<!-- Final call to action -->
+<section class="final center">
+  <div class="container">
+    <h2 class="h3">Your health journey is yours.</h2>
+    <p class="final-sub">Be ready for what's next.</p>
+    <p class="lead">Spend less time searching for medical information. Organize your health history, understand your health information, and feel more prepared for your care.</p>
+    <div class="hero-ctas centered">
+      <a class="btn-p" href="mailto:hello@insinahealth.com?subject=Waitlist">Join the Waitlist</a>
+      <a class="btn-o js-demo" href="https://demo.insinahealth.com/">Explore the Demo <svg class="ic"><use href="#i-play"/></svg></a>
+    </div>
+  </div>
+</section>
 
-    localStorage.setItem("mi_is_demo", "1");
-    localStorage.setItem("mi_auth_hash", DEMO_PIN_HASH);
-    localStorage.setItem(PERSONA_KEY, choice);
-    // Same dataset version, no forced reset: keep what is already on the
-    // device and add only the keys that are missing, so a visitor's edits
-    // (Greg, 2026-09-15: "the Health Profile information is not saving")
-    // survive coming back through this page. A stale version, a switch or
-    // ?reset=1 took the reset branch above and lands here with an empty slate.
-    const fresh = staleDataset || forcedReset || switching;
-    Object.entries(DEMO).forEach(([k, v]) => {
-      if (fresh || localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(v));
-    });
-    // Written LAST: if anything above throws, the version stays stale and the
-    // next visit retries the reset rather than assuming it succeeded.
-    localStorage.setItem(DEMO_VERSION_KEY, DEMO_DATASET_VERSION);
-    go();
-  } catch(e) {
-    $(".msg").textContent = "Error loading demo: " + e.message;
-  }
-})();
-</script>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="/assets/logo-white.png" alt="Insina Health" />
+        <p class="foot-tag">Organize. Educate. Prepare.</p>
+      </div>
+      <nav class="foot-links" aria-label="Insina Health">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#who">Who It's For</a>
+        <a href="#story">Our Story</a>
+        <a href="#faq">Frequently Asked Questions</a>
+      </nav>
+      <nav class="foot-links" aria-label="More">
+        <a href="#privacy">Privacy and Data Control</a>
+        <a href="mailto:hello@insinahealth.com">Contact</a>
+      </nav>
+      <nav class="foot-links" aria-label="Legal">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/health-data/">Consumer Health Data Notice</a>
+        <a href="/terms/">Terms of Use</a>
+      </nav>
+    </div>
+    <p class="foot-legal">Insina Health is a personal health record tool. It organizes and explains your own medical records for informational purposes. It is not a medical device and does not provide medical advice, diagnosis, or treatment. It does not replace the judgment of your care team. If you think you may be having a medical emergency, call 911 or your local emergency number.</p>
+    <div class="foot-bottom"><span>© 2026 Insina Health, LLC. All rights reserved.</span></div>
+  </div>
+</footer>
+
 </body>
 </html>

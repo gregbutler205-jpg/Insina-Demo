@@ -1,0 +1,38 @@
+# Insina Health
+
+> Insina Health is a patient-controlled personal health assistant for people managing complex medical care, starting with liver disease and transplantation. It brings a person's medical records together in one encrypted health record on their own device, explains health information in plain language, and prepares them for what's next in their medical care. It was built by Greg Butler, a liver transplant recipient. It is an informational tool, not a medical device, and it does not diagnose or treat medical conditions.
+
+Insina Health is made by Insina Health, LLC. Its mission is "Organize. Educate. Prepare."
+
+## What it does
+
+- Organizes lab results, medications, conditions, appointments, procedures, vaccinations, and documents from every doctor in one record.
+- Imports records from health systems that use Epic and from the health summary files many patient portals let you download. With Insina AI, it also reads lab reports from PDFs and photos. Imported information waits for the user's review before it is added.
+- Shows lab trends, and shows the lab's reference range beside a range the user's doctor has set.
+- Creates printable reports: Patient Profile, Appointment Prep, What's Changed, Emergency Card, Medication List, and Lab Report.
+- Includes a mobile companion (a web app added to the phone's home screen, no app store) for medication schedules and reminders, dose records, symptoms, vital signs, a health diary, care-team calls, and emergency information.
+- Prepares for emergencies with an Emergency Card, a wallet card whose QR code holds the details itself, and help setting up the phone's Medical ID.
+- Helps with Social Security disability paperwork (Function Report, Third-Party Function Report, Work History Report) and Medicare preparation. The user answers every question in their own words. Insina is not affiliated with or endorsed by the Social Security Administration or Medicare.
+
+## Insina AI
+
+Insina AI is an optional paid plan. It explains health information in plain language, answers questions with the user's health record in mind, and helps prepare for appointments and paperwork. It does not diagnose, recommend or change treatments, decide medical urgency, or replace healthcare providers. Predefined rules, not AI, flag results that cross set limits. Requests are processed by Anthropic's Claude; names, birth dates, and contact details are removed from text first.
+
+## Privacy
+
+- The health record is encrypted on the user's device. Insina keeps no database of patients' health records.
+- Optional Google Drive sync keeps an encrypted copy in the user's own Google Drive, which is how the computer and phone share the record.
+- Insina does not sell personal information or use it to train AI.
+
+## Pricing
+
+The personal health record and its safety features are free. Insina AI is an optional paid plan; pricing will be announced before launch.
+
+## Links
+
+- [Home page](https://insinahealth.com/)
+- [Demo with a fictional patient](https://demo.insinahealth.com/)
+- [Privacy Policy](https://insinahealth.com/privacy/)
+- [Consumer Health Data Notice](https://insinahealth.com/health-data/)
+- [Terms of Use](https://insinahealth.com/terms/)
+- Contact: hello@insinahealth.com

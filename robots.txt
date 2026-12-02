@@ -1,0 +1,9 @@
+# insinahealth.com
+# Search engines and AI crawlers (search and training) are welcome.
+# The app (/app/), the phone companion (/companion/) and the emergency QR page (/e/)
+# hold no public content; each carries a noindex tag, which crawlers can only see
+# if they are allowed to fetch the page, so nothing is disallowed here.
+User-agent: *
+Allow: /
+
+Sitemap: https://insinahealth.com/sitemap.xml
