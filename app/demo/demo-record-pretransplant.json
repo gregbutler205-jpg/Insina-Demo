@@ -1,5 +1,5 @@
 {
- "version": "2026-11-30.pre1",
+ "version": "2026-12-04.pre2",
  "record": {
   "mi_profile_personal": {
    "name": "Dana Morales",
@@ -202,6 +202,7 @@
     "schedule": "8:00 AM",
     "category": "Diuretic",
     "status": "ok",
+    "startDate": "2025-05-13",
     "refillDate": "2026-12-11",
     "prescriber": "Dr. Priya Raman",
     "pharmacy": "City Pharmacy",
@@ -220,6 +221,7 @@
     "schedule": "8:00 AM",
     "category": "Diuretic",
     "status": "ok",
+    "startDate": "2025-05-13",
     "refillDate": "2026-12-11",
     "prescriber": "Dr. Priya Raman",
     "pharmacy": "City Pharmacy",
@@ -238,6 +240,7 @@
     "schedule": "8:00 AM / 1:00 PM / 8:00 PM",
     "category": "Hepatic Encephalopathy",
     "status": "ok",
+    "startDate": "2025-09-02",
     "refillDate": "2026-12-05",
     "prescriber": "Dr. Priya Raman",
     "pharmacy": "City Pharmacy",
@@ -256,6 +259,7 @@
     "schedule": "8:00 AM / 8:00 PM",
     "category": "Hepatic Encephalopathy",
     "status": "ok",
+    "startDate": "2025-09-12",
     "refillDate": "2026-12-18",
     "prescriber": "Dr. Priya Raman",
     "pharmacy": "University Medical Center Specialty Pharmacy",
@@ -274,6 +278,7 @@
     "schedule": "8:00 AM / 8:00 PM",
     "category": "Beta Blocker",
     "status": "ok",
+    "startDate": "2025-06-17",
     "refillDate": "2026-12-20",
     "prescriber": "Dr. Priya Raman",
     "pharmacy": "City Pharmacy",
@@ -292,6 +297,7 @@
     "schedule": "9:00 PM",
     "category": "Diabetes",
     "status": "ok",
+    "startDate": "2025-05-13",
     "refillDate": "2026-12-28",
     "prescriber": "Dr. Kevin Liu",
     "pharmacy": "City Pharmacy",
@@ -310,6 +316,7 @@
     "schedule": "With breakfast, lunch and dinner",
     "category": "Diabetes",
     "status": "ok",
+    "startDate": "2025-05-13",
     "refillDate": "2026-12-28",
     "prescriber": "Dr. Kevin Liu",
     "pharmacy": "City Pharmacy",
@@ -328,6 +335,7 @@
     "schedule": "8:00 AM",
     "category": "Supplement",
     "status": "ok",
+    "startDate": "2026-02-10",
     "refillDate": "2027-01-15",
     "prescriber": "Dr. Priya Raman",
     "pharmacy": "City Pharmacy",
@@ -346,6 +354,7 @@
     "schedule": "1:00 PM",
     "category": "Supplement",
     "status": "ok",
+    "startDate": "2026-02-10",
     "refillDate": "2027-01-15",
     "prescriber": "Dr. Priya Raman",
     "pharmacy": "City Pharmacy",
@@ -3194,7 +3203,7 @@
     "time": "10:00 AM",
     "phone": "(555) 294-8800",
     "address": "1200 University Blvd",
-    "notes": "Discuss: weight gain between taps, sodium 130, MELD trend, the LI-RADS 3 nodule.",
+    "notes": "Discuss: weight gain between taps, sodium 132, MELD trend, the LI-RADS 3 nodule.",
     "status": "upcoming",
     "prepInstructions": "Bring the weight log and the medicine list.",
     "reminder": true,
@@ -3324,7 +3333,7 @@
       "id": "s1",
       "type": "text",
       "header": "Notes",
-      "body": "- Weight goes up about 9 lb between taps. Is that expected?\n- Sodium was 130. Should I change how much water I drink?\n- What does a MELD in the low 20s mean for the wait at UMC?\n- The MRI nodule is still LI-RADS 3. When is the next scan?\n- Rifaximin authorization: who renews it in June?"
+      "body": "- Weight goes up about 9 lb between taps. Is that expected?\n- Sodium was 132. Should I change how much water I drink?\n- What does a MELD in the low 20s mean for the wait at UMC?\n- The MRI nodule is still LI-RADS 3. When is the next scan?\n- Rifaximin authorization: who renews it in June?"
      }
     ]
    }
