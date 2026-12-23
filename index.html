@@ -5,87 +5,201 @@
   <!-- Keep the app out of search results; the public pages are at the site root (DEC-170). -->
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Insina Health Demo</title>
+  <title>Insina Health demo: explore a fictional patient's record</title>
+  <meta name="description" content="Open a fictional patient's record and look around: lab trends, medicines, visits and reports. Nothing to sign up for." />
+  <!-- The preview shown when the link is shared, for example on LinkedIn. -->
+  <meta property="og:title" content="Try Insina Health with a fictional patient" />
+  <meta property="og:description" content="Open a fictional patient's record and look around: lab trends, medicines, visits and reports. Nothing to sign up for." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://demo.insinahealth.com/" />
+  <meta property="og:site_name" content="Insina Health" />
+  <meta property="og:image" content="https://insinahealth.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F8FBFE" />
+  <link rel="icon" type="image/png" href="/app/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Serif+Display&family=DM+Mono:wght@400;500&display=swap" />
+  <!-- Pictures use /app/ paths: the demo site and the main site both serve public/ there. -->
   <style>
+    /* DEC-126 light blue, matching insinahealth.com */
+    :root { --navy: #1B2B3A; --blue: #1F6FB2; --deep: #155A92; --body: #33475A; --muted: #4E6275; --line: #D9E6F2; --tint: #DCEBFA;
+      --serif: 'DM Serif Display', Georgia, serif; --sans: 'Sora', system-ui, sans-serif; --mono: 'DM Mono', ui-monospace, monospace; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #EEF5FC; /* DEC-126: the demo opens in light blue */
-      color: #1B2B3A;
-      font-family: 'Sora', system-ui, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px 16px;
-    }
-    .card {
-      text-align: center;
-      padding: 40px 32px;
-      background: #FFFFFF;
-      border: 1px solid #D9E6F2;
-      border-radius: 20px;
-      max-width: 380px;
-      width: 100%;
-    }
-    .logo { font-size: 28px; font-weight: 700; color: #1F6FB2; letter-spacing: -1px; margin-bottom: 8px; }
-    .sub  { font-size: 12px; color: #155A92; font-family: 'DM Mono', monospace; margin-bottom: 32px; }
-    .spinner {
-      width: 36px; height: 36px; border: 3px solid #D9E6F2;
-      border-top-color: #1F6FB2; border-radius: 50%;
-      animation: spin .8s linear infinite;
-      margin: 0 auto 20px;
-    }
+    body { background: #EEF5FC; color: var(--navy); font-family: var(--sans); min-height: 100vh; -webkit-text-size-adjust: 100%; }
+    img { display: block; max-width: 100%; height: auto; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+    /* Loading */
+    .card { text-align: center; padding: 40px 32px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; max-width: 380px; width: calc(100% - 32px); position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); }
+    .card img { width: 170px; margin: 0 auto 24px; }
+    .spinner { width: 36px; height: 36px; border: 3px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 20px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .msg  { font-size: 13px; color: #33475A; margin-bottom: 12px; }
-    .pin  { font-size: 11px; color: #4E6275; font-family: 'DM Mono', monospace; }
-    .pin strong { color: #155A92; }
+    .msg { font-size: 15px; color: var(--body); line-height: 1.5; }
+    .pin { font-size: 14px; margin-top: 12px; }
 
     /* DEC-171: the chooser */
-    .chooser { display: none; max-width: 560px; width: 100%; }
+    .chooser { display: none; }
     .chooser.shown { display: block; }
-    .chooser h1 { font-size: 26px; font-weight: 700; color: #1B2B3A; letter-spacing: -0.5px; margin: 6px 0 6px; }
-    .chooser .lead { font-size: 15px; color: #33475A; line-height: 1.5; margin-bottom: 20px; }
-    .opt { display: block; background: #FFFFFF; border: 1.5px solid #D9E6F2; border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
-    a.opt:hover, a.opt:focus-visible { border-color: #1F6FB2; box-shadow: 0 4px 16px rgba(31,111,178,.12); outline: none; }
-    .opt .t { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #1B2B3A; }
-    .opt .d { display: block; font-size: 14px; color: #33475A; line-height: 1.5; margin-top: 6px; }
-    .opt .go { margin-left: auto; font-size: 14px; font-weight: 600; color: #1F6FB2; white-space: nowrap; }
-    .opt .tag { font-size: 11px; font-family: 'DM Mono', monospace; color: #155A92; background: #DCEBFA; border-radius: 20px; padding: 2px 8px; }
-    .opt.soon { opacity: .6; cursor: default; }
-    .opt.is-current { border-color: #1F6FB2; }
-    .note { font-size: 13px; color: #4E6275; line-height: 1.55; margin-top: 16px; }
-    .note strong { color: #155A92; }
-    .note a { color: #155A92; }
-    .status { font-size: 14px; color: #257A4E; margin-bottom: 14px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+    .head { background: #F8FBFE; border-bottom: 1px solid var(--line); }
+    .head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 88px; }
+    .head img { width: 140px; }
+    .head a.about { font-size: 15px; font-weight: 600; color: var(--deep); text-decoration: none; padding: 10px 0; }
+    .head a.about:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(180deg, #F8FBFE 0%, #EEF5FC 85%); }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 520px; gap: 40px; align-items: center; padding-top: 32px; padding-bottom: 28px; }
+    .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--deep); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: 48px; line-height: 1.1; letter-spacing: -.5px; margin: 10px 0 14px; }
+    .lead { font-size: 17px; line-height: 1.65; color: var(--body); max-width: 520px; }
+    .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .facts li { font-size: 14px; font-weight: 500; color: var(--deep); background: var(--tint); border-radius: 999px; padding: 6px 14px; }
+    .hero .shot { border-radius: 14px; }
+    .status { font-size: 15px; font-weight: 600; color: #257A4E; }
+    .status:not(:empty) { padding: 0 0 16px; }
+    .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 12px; }
+    .opt { display: flex; flex-direction: column; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .opt.is-current { border-color: var(--blue); }
+    .opt figure { background: #F4F9FE; border-bottom: 1px solid var(--line); padding: 16px 16px 10px; }
+    .opt figure img { border-radius: 8px; border: 1px solid var(--line); width: 100%; }
+    .opt figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 8px; line-height: 1.4; }
+    .opt .body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.2; margin: 6px 0 8px; }
+    .opt .d { font-size: 15px; line-height: 1.6; color: var(--body); }
+    .opt .try { font-size: 14px; font-weight: 700; margin: 16px 0 6px; }
+    .opt ul { list-style: none; margin-bottom: 20px; }
+    .opt ul li { font-size: 14.5px; line-height: 1.5; color: var(--body); padding: 4px 0 4px 20px; position: relative; }
+    .opt ul li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+    .tag { display: none; font-size: 12px; letter-spacing: 0; text-transform: none; background: var(--tint); border-radius: 999px; padding: 2px 9px; margin-left: 6px; }
+    .is-current .tag { display: inline-block; }
+    .acts { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+    .acts a { display: block; text-align: center; font-size: 15.5px; font-weight: 600; border-radius: 10px; padding: 13px 16px; text-decoration: none; }
+    .acts a.web, .phone .acts a.comp { background: var(--blue); color: #FFFFFF; }
+    .acts a.web:hover, .phone .acts a.comp:hover { background: var(--deep); }
+    .acts a.comp, .phone .acts a.web { background: none; color: var(--deep); font-size: 14.5px; }
+    .acts a.comp:hover, .phone .acts a.web:hover { background: none; text-decoration: underline; }
+    .phone .acts a.comp { order: -1; font-size: 15.5px; }
+
+    /* A phone opens the phone version first; everything else opens the full app. */
+    .on-phone, .phone .on-wide { display: none; }
+    .phone .on-phone { display: block; }
+    .phone .acts span.on-phone { display: inline; }
+
+    .foot { border-top: 1px solid var(--line); margin-top: 28px; padding: 24px 0 40px; }
+    .note { font-size: 14px; color: var(--muted); line-height: 1.65; max-width: 820px; }
+    .note + .note { margin-top: 10px; }
+    .note a { color: var(--deep); }
+    .note strong { color: var(--navy); }
+
+    @media (max-width: 980px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .hero .shot { display: none; }
+      .opts { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+    }
+    @media (max-width: 700px) {
+      .wrap { padding: 0 18px; }
+      .head .wrap { height: 68px; }
+      .head img { width: 112px; }
+      .hero .wrap { padding-top: 24px; padding-bottom: 22px; }
+      h1 { font-size: 35px; margin: 8px 0 10px; }
+      .lead { font-size: 16px; }
+      .facts { margin-top: 14px; }
+      .facts li { font-size: 13.5px; padding: 5px 12px; }
+      .opt .body { padding: 18px 18px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
   </style>
 </head>
 <body>
-<div class="card">
-  <div class="logo">Insina Health</div>
-  <div class="sub">Demo Environment</div>
+<div class="card" role="status">
+  <img src="/app/demo/img/logo.webp" width="420" height="188" alt="Insina Health" />
   <div class="spinner"></div>
-  <div class="msg">Loading the demo…</div>
-  <div class="pin">Demo PIN: <strong>1234</strong></div>
+  <div class="msg">Opening the demo…</div>
+  <div class="pin"></div>
 </div>
 
-<div class="chooser" aria-live="polite">
-  <div class="logo">Insina Health</div>
-  <h1>Choose a demo</h1>
-  <p class="lead">Every record here is fictional. What you enter stays in this browser, on the demo site.</p>
-  <p class="status"></p>
-  <a class="opt" data-demo="post" href="?demo=post">
-    <span class="t">After transplant <span class="go">Open</span></span>
-    <span class="d">Alex Rivera, two years after a liver transplant: medicines, lab trends, visits, reports and the phone companion.</span>
-  </a>
-  <a class="opt" data-demo="pre" href="?demo=pre">
-    <span class="t">Before transplant <span class="go">Open</span></span>
-    <span class="d">Dana Morales, on the liver transplant waiting list with MASH cirrhosis: fluid build-up, medicines, rising MELD and a full care team.</span>
-  </a>
-  <a class="opt" data-demo="start" href="?demo=start">
-    <span class="t">Getting started <span class="go">Open</span></span>
-    <span class="d">Set up a new record the way a new user would. Use made-up details.</span>
-  </a>
-  <p class="note">AI features are off in the demo. Demo PIN for the patient demos: <strong>1234</strong>. <a href="?startover=1">Start over</a> clears the demo you have loaded.</p>
+<div class="chooser">
+  <header class="head">
+    <div class="wrap">
+      <a href="https://insinahealth.com/"><img src="/app/demo/img/logo.webp" width="420" height="188" alt="Insina Health" /></a>
+      <a class="about" href="https://insinahealth.com/">About Insina</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Live demo</p>
+          <h1>Look around a patient's health record.</h1>
+          <p class="lead">Your records in one place, explained in plain language, and ready for your next visit. Choose a made-up patient below and try anything you like.</p>
+          <ul class="facts"><li>Fictional patients</li><li>Nothing to sign up for</li><li>Phone or computer</li></ul>
+        </div>
+        <img class="shot" src="/app/demo/img/hero.webp" width="1344" height="896" alt="Insina Health open on a laptop and a phone, with a fictional patient's record." />
+      </div>
+    </section>
+    <div class="wrap">
+      <p class="status" aria-live="polite"></p>
+      <div class="opts">
+    <article class="opt" data-demo="post">
+      <figure class="on-wide"><img src="/app/demo/img/alex-chart.webp" width="1000" height="526" loading="lazy" alt="A chart of Alex's tacrolimus level over a year, moving into the doctor's range." /><figcaption>A year of tacrolimus levels</figcaption></figure>
+      <figure class="on-phone"><img src="/app/demo/img/alex-phone.webp" width="1000" height="526" loading="lazy" alt="Alex's morning medicines on the phone." /><figcaption>Today's medicines on the phone</figcaption></figure>
+      <div class="body">
+        <p class="eyebrow">After a transplant <span class="tag">Open now</span></p>
+        <h2>Alex Rivera</h2>
+        <p class="d">Two years after a liver transplant, with a long list of medicines, regular lab draws and several specialists to keep up with.</p>
+        <p class="try">Try this</p>
+        <ul class="on-wide"><li>Open Labs and trends to see how tacrolimus has changed</li><li>Print What's Changed, a one-page update to bring to a visit</li><li>Pick one of the ready-made questions for Insina AI and read a sample answer</li></ul>
+        <ul class="on-phone"><li>Open Meds to see what is due today</li><li>Tap AI and pick a ready-made question to read a sample answer</li><li>Tap Emergency to see what an ER would need to know</li></ul>
+        <div class="acts">
+          <a class="web" data-demo="post" href="?demo=post"><span class="on-wide">Open Alex's record</span><span class="on-phone">Open the computer version</span></a>
+          <a class="comp" data-demo="post" data-next="companion" href="?demo=post&amp;next=companion"><span class="on-wide">See the phone version</span><span class="on-phone">Open Alex's record</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="opt" data-demo="pre">
+      <figure class="on-wide"><img src="/app/demo/img/dana-chart.webp" width="1000" height="526" loading="lazy" alt="A chart of Dana's bilirubin rising over a year, above the lab's range." /><figcaption>A year of bilirubin results</figcaption></figure>
+      <figure class="on-phone"><img src="/app/demo/img/dana-phone.webp" width="1000" height="526" loading="lazy" alt="Lab results on Dana's phone that are moving further from the range." /><figcaption>Results moving out of range, on the phone</figcaption></figure>
+      <div class="body">
+        <p class="eyebrow">Waiting for a transplant <span class="tag">Open now</span></p>
+        <h2>Dana Morales</h2>
+        <p class="d">On the liver transplant waiting list with MASH cirrhosis. Dana has fluid build-up, lab results that keep changing and a full care team.</p>
+        <p class="try">Try this</p>
+        <ul class="on-wide"><li>Follow the lab results and MELD score as they rise</li><li>Open Medications to see each dose and refill date</li><li>Print the Emergency Card</li></ul>
+        <ul class="on-phone"><li>See which lab results are moving out of range</li><li>Log a weight or a symptom</li><li>Tap Emergency to see what an ER would need to know</li></ul>
+        <div class="acts">
+          <a class="web" data-demo="pre" href="?demo=pre"><span class="on-wide">Open Dana's record</span><span class="on-phone">Open the computer version</span></a>
+          <a class="comp" data-demo="pre" data-next="companion" href="?demo=pre&amp;next=companion"><span class="on-wide">See the phone version</span><span class="on-phone">Open Dana's record</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="opt" data-demo="start">
+      <figure class="on-wide"><img src="/app/demo/img/start-setup.webp" width="1000" height="526" loading="lazy" alt="The first setup screen, with a demo password filled in." /><figcaption>The first step, with a demo password filled in</figcaption></figure>
+      <figure class="on-phone"><img src="/app/demo/img/start-setup.webp" width="1000" height="526" loading="lazy" alt="The first setup screen, with a demo password filled in." /><figcaption>The first step, with a demo password filled in</figcaption></figure>
+      <div class="body">
+        <p class="eyebrow">Getting started <span class="tag">Open now</span></p>
+        <h2>A new record</h2>
+        <p class="d">Set up an empty record the way a new user would. Please use made-up details.</p>
+        <p class="try">Try this</p>
+        <ul class="on-wide"><li>Create the password that locks the record</li><li>See the recovery key that unlocks it if you forget</li><li>Add a first condition, medicine or lab result</li></ul>
+        <ul class="on-phone"><li>Create the password that locks the record</li><li>See the recovery key that unlocks it if you forget</li><li>Log a first vital or symptom</li></ul>
+        <div class="acts">
+          <a class="web" data-demo="start" href="?demo=start"><span class="on-wide">Start a new record</span><span class="on-phone">Open the computer version</span></a>
+          <a class="comp" data-demo="start" data-next="companion" href="?demo=start&amp;next=companion"><span class="on-wide">See the phone version</span><span class="on-phone">Start a new record</span></a>
+        </div>
+      </div>
+    </article>
+      </div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p class="note"><strong>Every patient here is made up.</strong> What you enter stays in this browser. Insina AI has sample answers to a set of common questions. Nothing is sent to an AI service. <a href="?startover=1">Start over</a> clears the demo you have open.</p>
+      <p class="note">Insina Health is an informational tool, not a medical device. It does not diagnose or treat medical conditions.</p>
+      <p class="note">Built by a liver transplant recipient. Questions or ideas? Write to <a href="mailto:hello@insinahealth.com?subject=Insina%20demo">hello@insinahealth.com</a>.</p>
+    </div>
+  </footer>
 </div>
 
 <script>
@@ -158,15 +272,13 @@ function showChooser(current, status) {
   const card = $(".card"); if (card) card.style.display = "none";
   const chooser = $(".chooser"); if (chooser && chooser.classList) chooser.classList.add("shown");
   const st = $(".status"); if (st) st.textContent = status || "";
-  const opts = document.querySelectorAll ? document.querySelectorAll("a.opt[data-demo]") : [];
-  opts.forEach(a => {
-    const d = a.getAttribute("data-demo");
-    a.setAttribute("href", "?demo=" + d + (goCompanion ? "&next=companion" : ""));
-    if (d === current) {
-      a.classList.add("is-current");
-      const g = a.querySelector(".go"); if (g) g.textContent = "Continue";
-    }
-  });
+  // Each card has two links: the full app, and the phone companion
+  // (?next=companion). The one that suits this screen is the main button; a
+  // visitor sent here by /companion/ gets the phone one whatever the screen.
+  const small = typeof matchMedia === "function" && matchMedia("(max-width: 700px)").matches;
+  if (chooser && chooser.classList && (small || goCompanion)) chooser.classList.add("phone");
+  const opts = document.querySelectorAll ? document.querySelectorAll(".opt[data-demo]") : [];
+  opts.forEach(o => { if (o.getAttribute("data-demo") === current) o.classList.add("is-current"); });
 }
 
 function go() {
@@ -180,7 +292,7 @@ function go() {
   setTimeout(() => {
     if (goCompanion) { window.location.href = "/companion/"; return; }
     window.location.href = "/app/";
-  }, 1800);
+  }, 700);
 }
 
 // ── Write to localStorage and redirect ───────────────────────────────────────
@@ -238,7 +350,6 @@ window.__demoSeeding = (async function() {
       clearDemoKeys();
       localStorage.setItem(PERSONA_KEY, "start");
       $(".msg").textContent = "Opening a new, empty record…";
-      $(".pin").style.display = "none";
       go();
       return;
     }
